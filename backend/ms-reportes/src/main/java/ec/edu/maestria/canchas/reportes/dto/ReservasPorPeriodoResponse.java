@@ -1,10 +1,7 @@
 package ec.edu.maestria.canchas.reportes.dto;
-
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.LocalDate;
 import java.util.List;
-
-/** Numero de reservas por dia y por deporte dentro del periodo. */
 @Schema(description = "Reporte de reservas por periodo")
 public record ReservasPorPeriodoResponse(LocalDate desde,
                                          LocalDate hasta,

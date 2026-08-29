@@ -3,14 +3,6 @@ import { autenticar, crearClienteApi } from './api';
 import type { Sesion } from './tipos';
 import { mensajeDeError } from './utilidades';
 
-/**
- * Envoltura para ejecutar el microfrontend de forma INDEPENDIENTE.
- *
- * Es la prueba practica de que el modulo se desarrolla y se despliega por su
- * cuenta: levantado en su propio puerto pide credenciales, construye la misma
- * sesion que le daria el shell y monta exactamente el mismo componente.
- * Este archivo NO forma parte de lo que se expone via Module Federation.
- */
 export default function ModoAutonomo({
   titulo,
   children,

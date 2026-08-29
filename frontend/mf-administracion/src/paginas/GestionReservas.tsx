@@ -8,13 +8,6 @@ function haceDias(dias: number): string {
   const desfase = fecha.getTimezoneOffset() * 60000;
   return new Date(fecha.getTime() - desfase).toISOString().slice(0, 10);
 }
-
-/**
- * Listado global de reservas con cancelacion administrativa (RN-03).
- *
- * El administrador puede cancelar cualquier reserva vigente, por ejemplo ante
- * un mantenimiento imprevisto de la cancha.
- */
 export default function GestionReservas({ sesion }: { sesion: Sesion }) {
   const [reservas, setReservas] = useState<Reserva[]>([]);
   const [canchas, setCanchas] = useState<Cancha[]>([]);

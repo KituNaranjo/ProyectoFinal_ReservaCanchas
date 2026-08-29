@@ -1,14 +1,5 @@
 import { ErrorApi, type ClienteApi, type Parametros } from './tipos';
-
-/**
- * Cliente HTTP usado UNICAMENTE en modo autonomo.
- *
- * Cuando el microfrontend se ejecuta dentro del shell, el cliente lo entrega
- * el host a traves de la sesion; este archivo existe para que el modulo se
- * pueda levantar y probar por si solo durante el desarrollo.
- */
 export const URL_API: string = process.env.API_URL || 'http://localhost:8080';
-
 interface RespuestaError {
   mensaje?: string;
   error?: string;

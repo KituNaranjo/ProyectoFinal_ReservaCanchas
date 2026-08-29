@@ -1,10 +1,7 @@
 package ec.edu.maestria.canchas.reportes.client;
-
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.time.LocalDate;
 import java.util.List;
-
-/** Agregados publicados por ms-reservas en {@code GET /api/reservas/resumen}. */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record ResumenReservasDto(LocalDate desde,
                                  LocalDate hasta,

@@ -54,12 +54,6 @@ function leerAlmacen(): SesionGuardada | null {
   }
 }
 
-/**
- * Estado de autenticacion del host.
- *
- * El shell es el unico responsable de autenticar: los microfrontends nunca
- * ven el token, solo el cliente HTTP ya configurado.
- */
 export function ProveedorSesion({ children }: { children: ReactNode }) {
   const [guardada, setGuardada] = useState<SesionGuardada | null>(null);
   const [cargando, setCargando] = useState(true);

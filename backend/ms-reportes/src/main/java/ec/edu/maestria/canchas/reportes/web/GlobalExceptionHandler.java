@@ -1,5 +1,4 @@
 package ec.edu.maestria.canchas.reportes.web;
-
 import ec.edu.maestria.canchas.reportes.dto.ApiError;
 import ec.edu.maestria.canchas.reportes.exception.ParametroInvalidoException;
 import ec.edu.maestria.canchas.reportes.exception.ServicioNoDisponibleException;
@@ -14,10 +13,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
-/** Traduce las excepciones a respuestas HTTP con formato {@link ApiError}. */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
-
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     @ExceptionHandler({ParametroInvalidoException.class, MethodArgumentTypeMismatchException.class})
@@ -38,7 +35,6 @@ public class GlobalExceptionHandler {
                 .body(ApiError.de(503, "Servicio no disponible", ex.getMessage(), req.getRequestURI()));
     }
 
-    /** Ruta inexistente: debe ser 404, no un 500 generico. */
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<ApiError> rutaInexistente(NoResourceFoundException ex, HttpServletRequest req) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ApiError.de(404, "Ruta no encontrada",

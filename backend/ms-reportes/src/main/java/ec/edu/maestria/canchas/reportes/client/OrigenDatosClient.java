@@ -1,5 +1,4 @@
 package ec.edu.maestria.canchas.reportes.client;
-
 import ec.edu.maestria.canchas.reportes.exception.ServicioNoDisponibleException;
 import java.time.LocalDate;
 import java.util.Arrays;
@@ -13,19 +12,9 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
-
-/**
- * Unico punto de acceso a los datos de otros microservicios.
- *
- * <p>ms-reportes no consulta reservas_db ni canchas_db: pide la informacion ya
- * agregada a sus duenos, reenviando el token del administrador que solicito el
- * reporte.</p>
- */
 @Component
 public class OrigenDatosClient {
-
     private static final Logger log = LoggerFactory.getLogger(OrigenDatosClient.class);
-
     private final RestClient canchas;
     private final RestClient reservas;
 
@@ -35,7 +24,6 @@ public class OrigenDatosClient {
         this.reservas = reservas;
     }
 
-    /** Catalogo completo, incluidas las canchas inactivas que tengan historico. */
     public List<CanchaDto> listarCanchas() {
         try {
             CanchaDto[] respuesta = canchas.get()

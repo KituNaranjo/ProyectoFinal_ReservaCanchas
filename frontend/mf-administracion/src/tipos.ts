@@ -1,10 +1,3 @@
-/**
- * Contrato con el shell (host) mas los modelos del dominio administrativo.
- *
- * La parte del contrato es copia identica de la publicada por el host: son
- * tipos puros, de modo que este remote no necesita compilar contra el shell.
- */
-
 export type CodigoRol = 'ADMINISTRADOR' | 'USUARIO_FINAL';
 
 export interface Usuario {
@@ -16,7 +9,6 @@ export interface Usuario {
   rol: CodigoRol;
   fechaCreacion?: string;
 }
-
 export class ErrorApi extends Error {
   constructor(
     readonly estado: number,

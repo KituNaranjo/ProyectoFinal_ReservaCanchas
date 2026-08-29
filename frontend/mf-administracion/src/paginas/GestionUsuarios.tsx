@@ -2,12 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import type { Sesion, Usuario } from '../tipos';
 import { mensajeDeError } from '../utilidades';
 
-/**
- * Padron de usuarios: activacion e inactivacion.
- *
- * Un usuario inactivo no puede iniciar sesion, por lo que tampoco puede
- * reservar. No se ofrece eliminar: romperia la trazabilidad de sus reservas.
- */
 export default function GestionUsuarios({ sesion }: { sesion: Sesion }) {
   const [usuarios, setUsuarios] = useState<Usuario[]>([]);
   const [cargando, setCargando] = useState(true);

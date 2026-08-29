@@ -4,12 +4,6 @@ import { ErrorApi } from '../tipos';
 
 type Modo = 'login' | 'registro';
 
-/**
- * Pantalla de acceso: inicio de sesion y registro de usuario final.
- *
- * Es la unica pantalla funcional que vive en el shell, porque la
- * autenticacion es transversal a todos los microfrontends.
- */
 export default function Login() {
   const { iniciarSesion, registrarse } = useSesion();
   const [modo, setModo] = useState<Modo>('login');

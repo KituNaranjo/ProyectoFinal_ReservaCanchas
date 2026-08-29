@@ -5,13 +5,6 @@ import Login from './paginas/Login';
 import NoEncontrado from './paginas/NoEncontrado';
 import { useSesion } from './sesion';
 
-/**
- * Enrutado del host.
- *
- * Cada ruta funcional delega en un microfrontend remoto que se carga bajo
- * demanda: hasta que el usuario no entra en /reportes, el bundle de
- * mf-reportes no se descarga.
- */
 export default function App() {
   const { sesion, cargando } = useSesion();
 

@@ -11,15 +11,7 @@ function desplazar(dias: number): string {
   return new Date(fecha.getTime() - desfase).toISOString().slice(0, 10);
 }
 
-/**
- * Tablero de reportes basicos (seccion 3.3.5), expuesto via Module Federation.
- *
- * Se consume un unico endpoint agregado de ms-reportes: el calculo vive en el
- * backend y el microfrontend se limita a presentarlo.
- */
 export default function App({ sesion }: { sesion: Sesion }) {
-  // Por defecto se reportan los ultimos 30 dias: incluir fechas futuras
-  // inflaria las horas ofertadas y hundiria el porcentaje de ocupacion.
   const [desde, setDesde] = useState(desplazar(-30));
   const [hasta, setHasta] = useState(desplazar(0));
   const [tablero, setTablero] = useState<Tablero | null>(null);

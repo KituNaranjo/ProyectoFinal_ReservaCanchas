@@ -1,15 +1,3 @@
-/* =====================================================================
-   Sistema de diseno compartido — identidad amarillo / negro
-   ---------------------------------------------------------------------
-   Este archivo es identico en el shell y en los tres microfrontends. Se
-   duplica a proposito: cada microfrontend debe poder compilarse y
-   desplegarse por si solo, sin depender de un paquete comun publicado.
-
-   El amarillo nunca se usa como texto sobre blanco (no tiene contraste
-   suficiente): va como bloque de color con tinta negra encima, o como
-   acento sobre superficies oscuras.
-   ===================================================================== */
-
 :root {
   --tinta: #14161b;
   --tinta-2: #1e222b;

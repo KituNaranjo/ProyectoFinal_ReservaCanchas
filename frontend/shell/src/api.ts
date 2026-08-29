@@ -1,6 +1,5 @@
 import { ErrorApi, type ClienteApi, type Parametros } from './tipos';
 
-/** URL del API Gateway, fijada en tiempo de compilacion (ver rsbuild.config.ts). */
 export const URL_API: string = process.env.API_URL || 'http://localhost:8080';
 
 interface RespuestaError {
@@ -21,12 +20,6 @@ function construirUrl(ruta: string, parametros?: Parametros): string {
   return url.toString();
 }
 
-/**
- * Crea un cliente HTTP ligado a un token.
- *
- * @param token          token JWT a enviar en cada peticion
- * @param alExpirarToken se invoca ante un 401 para que el host cierre la sesion
- */
 export function crearClienteApi(token: string, alExpirarToken?: () => void): ClienteApi {
   async function peticion<T>(
     metodo: string,

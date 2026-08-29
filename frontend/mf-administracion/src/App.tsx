@@ -7,13 +7,6 @@ import './estilos.css';
 
 type Vista = 'canchas' | 'reservas' | 'usuarios';
 
-/**
- * Punto de entrada del microfrontend de administracion, expuesto via
- * Module Federation.
- *
- * Todas sus operaciones exigen rol ADMINISTRADOR; el shell ya impide llegar
- * aqui con otro rol, y el backend lo vuelve a validar en cada endpoint.
- */
 export default function App({ sesion }: { sesion: Sesion }) {
   const [vista, setVista] = useState<Vista>('canchas');
 

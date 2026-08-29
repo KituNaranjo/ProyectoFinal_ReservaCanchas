@@ -1,5 +1,4 @@
 package ec.edu.maestria.canchas.reportes.config;
-
 import ec.edu.maestria.canchas.reportes.security.JwtAuthenticationFilter;
 import ec.edu.maestria.canchas.reportes.security.RestAccessDeniedHandler;
 import ec.edu.maestria.canchas.reportes.security.RestAuthenticationEntryPoint;
@@ -17,11 +16,6 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-
-/**
- * Todo el modulo de reportes esta reservado al rol ADMINISTRADOR, tal como
- * define la matriz de permisos del alcance funcional.
- */
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {
@@ -31,8 +25,6 @@ public class SecurityConfig {
             "/swagger-ui/**",
             "/swagger-ui.html",
             "/actuator/health/**",
-            // /error se permite porque Spring reenvia aqui internamente; sin
-            // esta excepcion un 403 acabaria convertido en un 401 enganoso.
             "/error"
     };
 

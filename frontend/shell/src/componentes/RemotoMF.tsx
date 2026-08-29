@@ -10,20 +10,11 @@ import {
 import type { Sesion } from '../tipos';
 
 interface PropsRemoto {
-  /** Nombre del microfrontend, usado en los mensajes de diagnostico. */
   nombre: string;
-  /** Import dinamico del modulo remoto expuesto por Module Federation. */
   cargar: () => Promise<{ default: ComponentType<{ sesion: Sesion }> }>;
   sesion: Sesion;
 }
 
-/**
- * Monta un microfrontend remoto de forma aislada.
- *
- * El aislamiento importa: si un remote no esta desplegado o falla al cargar,
- * el shell debe seguir funcionando y explicar que modulo fallo, en lugar de
- * dejar la pantalla en blanco.
- */
 export default function RemotoMF({ nombre, cargar, sesion }: PropsRemoto) {
   const Remoto = useMemo(() => lazy(cargar), [cargar]);
 

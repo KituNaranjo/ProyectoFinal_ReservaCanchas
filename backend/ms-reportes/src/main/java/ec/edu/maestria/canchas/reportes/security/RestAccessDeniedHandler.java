@@ -1,5 +1,4 @@
 package ec.edu.maestria.canchas.reportes.security;
-
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -11,16 +10,6 @@ import org.springframework.http.MediaType;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.stereotype.Component;
-
-/**
- * Devuelve 403 en formato JSON cuando la autorizacion falla en la cadena de
- * filtros.
- *
- * <p>En ms-reportes es imprescindible: la restriccion por rol se aplica en la
- * propia cadena de filtros ({@code hasRole("ADMINISTRADOR")}), no con
- * {@code @PreAuthorize}, de modo que sin este manejador un usuario final
- * autenticado recibiria 401 en lugar de 403.</p>
- */
 @Component
 public class RestAccessDeniedHandler implements AccessDeniedHandler {
 

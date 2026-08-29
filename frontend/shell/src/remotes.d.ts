@@ -1,9 +1,3 @@
-/**
- * Declaraciones de los modulos remotos.
- *
- * Module Federation los resuelve en tiempo de ejecucion, por lo que
- * TypeScript necesita conocer su forma de antemano.
- */
 declare module 'mf_reservas/App' {
   import type { ComponentType } from 'react';
   import type { Sesion } from './src/tipos';

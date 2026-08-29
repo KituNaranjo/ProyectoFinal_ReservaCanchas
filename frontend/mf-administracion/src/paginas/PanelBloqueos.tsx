@@ -3,14 +3,6 @@ import Modal from './Modal';
 import type { Bloqueo, Cancha, Sesion } from '../tipos';
 import { fechaCorta, hoyIso, mensajeDeError } from '../utilidades';
 
-/**
- * Bloqueos de mantenimiento de una cancha.
- *
- * Un bloqueo no cancela las reservas ya confirmadas: marca los bloques como
- * BLOQUEADO en la grilla e impide reservarlos. Si hay reservas afectadas, el
- * administrador las cancela desde la pestana Reservas, que es la accion
- * prevista por la seccion 3.3.3 del alcance.
- */
 export default function PanelBloqueos({
   sesion,
   cancha,

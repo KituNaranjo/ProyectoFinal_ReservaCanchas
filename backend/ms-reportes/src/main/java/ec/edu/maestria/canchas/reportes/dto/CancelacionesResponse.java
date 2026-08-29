@@ -1,15 +1,7 @@
 package ec.edu.maestria.canchas.reportes.dto;
-
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.LocalDate;
 import java.util.List;
-
-/**
- * Cancelaciones del periodo.
- *
- * @param tasaCancelacion porcentaje de cancelaciones sobre el total de reservas
- *                        registradas (efectivas mas canceladas)
- */
 @Schema(description = "Reporte de cancelaciones")
 public record CancelacionesResponse(LocalDate desde,
                                     LocalDate hasta,

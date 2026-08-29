@@ -5,13 +5,6 @@ import { mensajeDeError } from '../utilidades';
 
 const DURACIONES = [30, 60, 90, 120];
 
-/**
- * Alta y edicion de una cancha.
- *
- * Solo se validan en el cliente las condiciones evidentes; la coherencia real
- * del horario la impone ms-canchas, y su mensaje de error se muestra tal cual
- * para que la regla viva en un unico lugar.
- */
 export default function FormularioCanchaModal({
   sesion,
   deportes,

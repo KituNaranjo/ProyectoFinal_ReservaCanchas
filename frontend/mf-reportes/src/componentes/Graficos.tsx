@@ -1,13 +1,5 @@
 import type { PuntoSerie } from '../tipos';
 
-/**
- * Graficos construidos con SVG y CSS puros.
- *
- * Se evita a proposito una libreria de graficos: los cuatro reportes del
- * alcance son series simples, y mantener el remote sin dependencias pesadas
- * es coherente con el objetivo de que cada microfrontend se despliegue solo.
- */
-
 interface PropsBarras {
   datos: { etiqueta: string; valor: number; sufijo?: string }[];
   alterna?: boolean;
@@ -21,9 +13,6 @@ export function BarrasHorizontales({ datos, alterna, maximo }: PropsBarras) {
   }
   const tope = maximo ?? Math.max(...datos.map((d) => d.valor), 1);
 
-  // Con un tope absoluto (por ejemplo 100%) los valores pequenos daban una
-  // barra de cero pixeles y la fila parecia vacia. Se les reserva un minimo
-  // visible: la cifra exacta sigue estando en la etiqueta de la derecha.
   const ancho = (valor: number) => {
     if (valor <= 0 || tope <= 0) return 0;
     return Math.min(100, Math.max(2, (valor / tope) * 100));
@@ -52,13 +41,6 @@ export function BarrasHorizontales({ datos, alterna, maximo }: PropsBarras) {
   );
 }
 
-/**
- * Serie temporal de reservas y cancelaciones por dia.
- *
- * Cada dia se dibuja como una columna apilada: reservas efectivas abajo y
- * cancelaciones encima, para que se lea de un vistazo el volumen total y
- * que parte se perdio.
- */
 export function ColumnasPorDia({ datos }: { datos: PuntoSerie[] }) {
   if (datos.length === 0) {
     return <div className="vacio">No se registraron reservas en el periodo.</div>;
@@ -70,7 +52,6 @@ export function ColumnasPorDia({ datos }: { datos: PuntoSerie[] }) {
   const tope = Math.max(...datos.map((d) => d.reservas + d.cancelaciones), 1);
   const anchoColumna = ANCHO / datos.length;
   const anchoBarra = Math.max(3, Math.min(26, anchoColumna * 0.62));
-  // Con periodos largos las etiquetas se solapan: se muestra una de cada n.
   const paso = Math.ceil(datos.length / 12);
 
   return (

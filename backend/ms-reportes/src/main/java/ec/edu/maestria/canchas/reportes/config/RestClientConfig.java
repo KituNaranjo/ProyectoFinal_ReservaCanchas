@@ -1,5 +1,4 @@
 package ec.edu.maestria.canchas.reportes.config;
-
 import java.time.Duration;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.client.ClientHttpRequestFactories;
@@ -7,8 +6,6 @@ import org.springframework.boot.web.client.ClientHttpRequestFactorySettings;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestClient;
-
-/** Clientes HTTP hacia los microservicios de los que ms-reportes lee informacion. */
 @Configuration
 public class RestClientConfig {
 

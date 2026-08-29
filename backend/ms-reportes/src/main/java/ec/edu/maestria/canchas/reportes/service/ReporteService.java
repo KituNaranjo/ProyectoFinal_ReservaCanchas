@@ -1,5 +1,4 @@
 package ec.edu.maestria.canchas.reportes.service;
-
 import ec.edu.maestria.canchas.reportes.client.CanchaDto;
 import ec.edu.maestria.canchas.reportes.client.OrigenDatosClient;
 import ec.edu.maestria.canchas.reportes.client.ResumenReservasDto;
@@ -19,29 +18,15 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
-
-/**
- * Construccion de los reportes basicos del alcance funcional (seccion 3.3.5).
- *
- * <p>El servicio no consulta ninguna base de datos: cruza los agregados de
- * ms-reservas con el horario de atencion de ms-canchas. El porcentaje de
- * ocupacion es, por definicion del alcance, horas reservadas sobre horas
- * disponibles en el periodo.</p>
- */
 @Service
 public class ReporteService {
-
-    /** Numero de canchas que se muestran en los rankings de demanda. */
     private static final int TAMANO_RANKING = 3;
     private static final int DIAS_MAXIMOS_PERIODO = 366;
-
     private final OrigenDatosClient origen;
 
     public ReporteService(OrigenDatosClient origen) {
         this.origen = origen;
     }
-
-    // ------------------------------------------------------------- ocupacion
 
     public OcupacionResponse ocupacion(LocalDate desde, LocalDate hasta) {
         validarRango(desde, hasta);
@@ -60,8 +45,6 @@ public class ReporteService {
                     var agregado = agregados.get(cancha.id());
                     long minutosReservados = agregado == null ? 0 : agregado.minutosReservados();
                     long reservas = agregado == null ? 0 : agregado.reservasEfectivas();
-                    // Una cancha inactiva ya no oferta horario, pero puede tener
-                    // historico: se muestra con 0 horas disponibles.
                     double horasDisponibles = cancha.activa()
                             ? redondear(cancha.minutosReservablesPorDia() * dias / 60.0)
                             : 0.0;
@@ -81,8 +64,6 @@ public class ReporteService {
         return new OcupacionResponse(desde, hasta, dias, reservadasTotales, disponiblesTotales,
                 porcentaje(reservadasTotales, disponiblesTotales), detalle);
     }
-
-    // --------------------------------------------------- reservas por periodo
 
     public ReservasPorPeriodoResponse reservasPorPeriodo(LocalDate desde, LocalDate hasta) {
         validarRango(desde, hasta);
@@ -113,8 +94,6 @@ public class ReporteService {
                 porDia, porDeporte, porCancha);
     }
 
-    // ---------------------------------------------------------- cancelaciones
-
     public CancelacionesResponse cancelaciones(LocalDate desde, LocalDate hasta) {
         validarRango(desde, hasta);
         return cancelaciones(desde, hasta, origen.resumenDeReservas(desde, hasta));
@@ -140,33 +119,21 @@ public class ReporteService {
                 porcentaje(resumen.totalCanceladas(), registradas), porCancha, porDia);
     }
 
-    // ----------------------------------------------------------------- demanda
-
     public DemandaResponse demanda(LocalDate desde, LocalDate hasta) {
         validarRango(desde, hasta);
         return demanda(desde, hasta, ocupacion(desde, hasta,
                 origen.listarCanchas(), origen.resumenDeReservas(desde, hasta)));
     }
 
-    /**
-     * Rankings de demanda. Solo se consideran las canchas activas: una cancha
-     * inactiva siempre tendria cero reservas y ocuparia el ranking inferior sin
-     * aportar informacion util al administrador.
-     */
     private DemandaResponse demanda(LocalDate desde, LocalDate hasta, OcupacionResponse ocupacion) {
         List<OcupacionCancha> activas = ocupacion.canchas().stream()
                 .filter(OcupacionCancha::activa)
                 .sorted(Comparator.comparingLong(OcupacionCancha::reservas).reversed())
                 .toList();
 
-        // La cabecera nunca pasa de la mitad del catalogo, para que siempre
-        // quede algo que mostrar en la cola.
         int cabecera = Math.min(TAMANO_RANKING, (activas.size() + 1) / 2);
         List<OcupacionCancha> mayor = activas.stream().limit(cabecera).toList();
 
-        // Con pocas canchas activas, un top-3 y un bottom-3 fijos mostrarian la
-        // misma cancha en ambas listas y el reporte perderia sentido. La cola
-        // se recorta a lo que quede fuera de la cabecera.
         int cola = Math.min(TAMANO_RANKING, activas.size() - cabecera);
         List<OcupacionCancha> menor = cola <= 0
                 ? List.of()
@@ -178,12 +145,6 @@ public class ReporteService {
         return new DemandaResponse(desde, hasta, mayor, menor);
     }
 
-    // ----------------------------------------------------------------- tablero
-
-    /**
-     * Compone los cuatro reportes con una sola lectura de cada origen, en lugar
-     * de repetir las llamadas remotas una vez por indicador.
-     */
     public TableroResponse tablero(LocalDate desde, LocalDate hasta) {
         validarRango(desde, hasta);
         List<CanchaDto> canchas = origen.listarCanchas();
@@ -196,8 +157,6 @@ public class ReporteService {
                 cancelaciones(desde, hasta, resumen),
                 demanda(desde, hasta, ocupacion));
     }
-
-    // ------------------------------------------------------------------ apoyo
 
     private void validarRango(LocalDate desde, LocalDate hasta) {
         if (desde.isAfter(hasta)) {

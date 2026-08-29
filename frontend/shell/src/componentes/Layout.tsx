@@ -2,12 +2,6 @@ import { NavLink } from 'react-router-dom';
 import { useSesion } from '../sesion';
 import type { ReactNode } from 'react';
 
-/**
- * Marco comun de la aplicacion: cabecera, navegacion y pie.
- *
- * Es responsabilidad exclusiva del host; los remotes solo aportan el
- * contenido del area principal.
- */
 export default function Layout({ children }: { children: ReactNode }) {
   const { sesion, cerrarSesion } = useSesion();
   if (!sesion) return null;

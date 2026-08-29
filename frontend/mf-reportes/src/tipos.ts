@@ -1,9 +1,3 @@
-/**
- * Contrato con el shell (host) mas los modelos de los reportes.
- *
- * La parte del contrato es copia identica de la publicada por el host.
- */
-
 export type CodigoRol = 'ADMINISTRADOR' | 'USUARIO_FINAL';
 
 export interface Usuario {

@@ -1,5 +1,4 @@
 package ec.edu.maestria.canchas.reportes.web;
-
 import ec.edu.maestria.canchas.reportes.dto.CancelacionesResponse;
 import ec.edu.maestria.canchas.reportes.dto.DemandaResponse;
 import ec.edu.maestria.canchas.reportes.dto.OcupacionResponse;
@@ -14,20 +13,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-
-/**
- * Reportes basicos de ocupacion y uso. Modulo de solo lectura reservado al
- * rol ADMINISTRADOR (la restriccion se aplica en {@code SecurityConfig}).
- *
- * <p>Si no se indica el rango, se reportan los ultimos 30 dias.</p>
- */
 @RestController
 @RequestMapping("/api/reportes")
 @Tag(name = "Reportes", description = "Ocupacion, reservas por periodo, cancelaciones y demanda")
 public class ReporteController {
-
     private static final int DIAS_POR_DEFECTO = 30;
-
     private final ReporteService reporteService;
 
     public ReporteController(ReporteService reporteService) {

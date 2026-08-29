@@ -1,12 +1,5 @@
 import type { ReactNode } from 'react';
 
-/**
- * Dialogo modal minimo.
- *
- * Se implementa a mano en lugar de anadir una libreria de UI: mantiene el
- * bundle del remote pequeno, que es justamente una de las ventajas que se
- * busca al separar los microfrontends.
- */
 export default function Modal({
   titulo,
   subtitulo,

@@ -1,11 +1,7 @@
-# syntax=docker/dockerfile:1
-
 # ---------- Etapa 1: compilacion del bundle ----------
 FROM node:22-alpine AS build
 WORKDIR /app
 
-# Las URL publicas se fijan en tiempo de compilacion porque Module Federation
-# necesita saber desde donde servir cada remoteEntry.
 ARG PUBLIC_URL=http://localhost:3000
 ARG API_URL=http://localhost:8080
 ARG MF_RESERVAS_URL=http://localhost:3001

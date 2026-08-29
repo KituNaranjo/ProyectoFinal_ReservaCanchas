@@ -1,5 +1,4 @@
 package ec.edu.maestria.canchas.reportes.security;
-
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -11,14 +10,10 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
-
-/** Coloca en el {@code SecurityContext} la identidad del token Bearer recibido. */
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
-
     private static final String CABECERA = "Authorization";
     private static final String PREFIJO = "Bearer ";
-
     private final JwtService jwtService;
 
     public JwtAuthenticationFilter(JwtService jwtService) {

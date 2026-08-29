@@ -4,12 +4,6 @@ import PanelBloqueos from './PanelBloqueos';
 import type { Cancha, Deporte, Sesion } from '../tipos';
 import { mensajeDeError } from '../utilidades';
 
-/**
- * ABM del catalogo de canchas (seccion 3.3.4, RN-07).
- *
- * Las canchas no se eliminan nunca: se inactivan, para que las reservas
- * historicas que las referencian sigan teniendo sentido en los reportes.
- */
 export default function GestionCanchas({ sesion }: { sesion: Sesion }) {
   const [canchas, setCanchas] = useState<Cancha[]>([]);
   const [deportes, setDeportes] = useState<Deporte[]>([]);

@@ -10,8 +10,6 @@ app:
     secret: ${JWT_SECRET:clave-secreta-de-desarrollo-proyecto-canchas-2026-min-32-bytes}
   cors:
     origenes: ${CORS_ORIGENES:http://localhost:3000,http://localhost:3001,http://localhost:3002,http://localhost:3003}
-  # ms-reportes NO tiene base de datos propia: compone la informacion llamando
-  # a ms-reservas y ms-canchas, preservando la independencia de datos.
   canchas:
     url: ${MS_CANCHAS_URL:http://localhost:8082}
   reservas:
