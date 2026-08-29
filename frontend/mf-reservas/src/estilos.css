@@ -1,0 +1,1094 @@
+/* =====================================================================
+   Sistema de diseno compartido — identidad amarillo / negro
+   ---------------------------------------------------------------------
+   Este archivo es identico en el shell y en los tres microfrontends. Se
+   duplica a proposito: cada microfrontend debe poder compilarse y
+   desplegarse por si solo, sin depender de un paquete comun publicado.
+
+   El amarillo nunca se usa como texto sobre blanco (no tiene contraste
+   suficiente): va como bloque de color con tinta negra encima, o como
+   acento sobre superficies oscuras.
+   ===================================================================== */
+
+:root {
+  --tinta: #14161b;
+  --tinta-2: #1e222b;
+  --tinta-3: #2b313d;
+
+  --fondo: #eceef2;
+  --superficie: #ffffff;
+  --superficie-2: #f4f5f8;
+  --linea: #dde1e9;
+  --linea-fuerte: #c3c9d4;
+
+  --texto: #14161b;
+  --texto-suave: #59606d;
+  --texto-tenue: #949ba8;
+
+  --amarillo: #ffcc00;
+  --amarillo-vivo: #ffd633;
+  --amarillo-hondo: #e0a800;
+  --amarillo-tinta: #8a6400;   /* legible como texto sobre blanco */
+  --amarillo-velo: #fff8dd;
+
+  --exito: #15803d;
+  --exito-suave: #dcfce7;
+  --peligro: #b91c1c;
+  --peligro-suave: #fee2e2;
+  --aviso: #92600b;
+  --aviso-suave: #fdf1cf;
+  --info: #1d4ed8;
+  --info-suave: #dbeafe;
+
+  --radio-xl: 6px;
+  --radio: 5px;
+  --radio-sm: 4px;
+  --sombra: 0 1px 2px rgba(20, 22, 27, 0.06);
+  --sombra-md: 0 2px 8px rgba(20, 22, 27, 0.08);
+  --sombra-lg: 0 24px 48px -20px rgba(20, 22, 27, 0.35);
+
+  --fuente: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --fuente-mono: ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  background: var(--fondo);
+  color: var(--texto);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+h1 { font-size: 2rem; text-transform: uppercase; }
+h2 { font-size: 1.15rem; }
+h3 { font-size: 1rem; }
+
+p { margin: 0 0 0.75rem; }
+
+a { color: var(--texto); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: var(--amarillo-tinta); }
+
+/* Micro-etiqueta en versalitas que encabeza cada bloque. */
+.rotulo {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--texto-tenue);
+}
+
+.rotulo-claro { color: rgba(255, 255, 255, 0.45); }
+
+/* ------------------------------------------------------------ estructura */
+
+.contenedor {
+  width: 100%;
+  max-width: 1180px;
+  /* width:100% es imprescindible: dentro de un contenedor flex en columna,
+     los margenes automaticos absorben el espacio libre y desactivan el
+     stretch, con lo que el bloque se encogeria al ancho de su contenido. */
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.ancho-reserva { width: 100%; max-width: 1000px; margin-inline: auto; }
+
+.pila { display: flex; flex-direction: column; gap: 1.25rem; }
+.fila { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.fila-entre { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+.rejilla { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+
+/* Cabecera de pantalla: filete amarillo, rotulo y titulo en caja alta. */
+.titular { border-left: 5px solid var(--amarillo); padding-left: 0.9rem; }
+.titular p { margin: 0.3rem 0 0; color: var(--texto-suave); font-size: 0.88rem; }
+
+/* ---------------------------------------------------------------- tarjeta */
+
+.tarjeta {
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.tarjeta-cabecera {
+  padding: 0.9rem 1.15rem;
+  border-bottom: 2px solid var(--tinta);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.tarjeta-cuerpo { padding: 1.15rem; }
+
+.tarjeta-titulo {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin: 0;
+}
+
+.tarjeta-sub { font-size: 0.8rem; color: var(--texto-suave); margin: 0.2rem 0 0; }
+
+/* ---------------------------------------------------------------- botones */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: var(--radio-sm);
+  border: 1.5px solid var(--linea-fuerte);
+  background: var(--superficie);
+  color: var(--texto);
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s, color 0.14s;
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) { border-color: var(--tinta); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn:focus-visible { outline: 2px solid var(--amarillo-hondo); outline-offset: 2px; }
+
+.btn-primario {
+  background: var(--amarillo);
+  border-color: var(--amarillo);
+  color: var(--tinta);
+}
+.btn-primario:hover:not(:disabled) { background: var(--amarillo-vivo); border-color: var(--tinta); }
+
+.btn-oscuro { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.btn-oscuro:hover:not(:disabled) { background: var(--tinta-2); border-color: var(--tinta-2); }
+
+.btn-peligro { background: var(--superficie); border-color: #e6a3a3; color: var(--peligro); }
+.btn-peligro:hover:not(:disabled) { background: var(--peligro-suave); border-color: var(--peligro); }
+
+.btn-sm { padding: 0.3rem 0.65rem; font-size: 0.72rem; }
+.btn-bloque { width: 100%; }
+
+/* ---------------------------------------------------------- formularios */
+
+.campo { display: flex; flex-direction: column; gap: 0.3rem; }
+
+.campo > label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--texto-tenue);
+}
+
+input, select, textarea {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.55rem 0.7rem;
+  border: 1.5px solid var(--linea-fuerte);
+  border-radius: var(--radio-sm);
+  background: var(--superficie);
+  color: var(--texto);
+  width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--tinta);
+  box-shadow: 0 0 0 3px var(--amarillo-velo);
+}
+
+.campos-linea {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  align-items: end;
+}
+
+/* ------------------------------------------------------------------ chips */
+
+.chips { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+.chip {
+  padding: 0.32rem 0.8rem;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+
+.chip:hover { border-color: rgba(255, 255, 255, 0.5); color: #fff; }
+
+.chip-activo {
+  background: var(--amarillo);
+  border-color: var(--amarillo);
+  color: var(--tinta);
+}
+
+/* -------------------------------------------------------------- insignias */
+
+.insignia {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.12rem 0.5rem;
+  border-radius: var(--radio-sm);
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.insignia-exito  { background: var(--exito-suave);  color: var(--exito);  border-color: #b7ebc6; }
+.insignia-peligro{ background: var(--peligro-suave);color: var(--peligro);border-color: #f2c2c2; }
+.insignia-aviso  { background: var(--aviso-suave);  color: var(--aviso);  border-color: #eed9a0; }
+.insignia-info   { background: var(--info-suave);   color: var(--info);   border-color: #bfdbfe; }
+.insignia-neutra { background: var(--superficie-2); color: var(--texto-suave); border-color: var(--linea); }
+.insignia-marca  { background: var(--amarillo); color: var(--tinta); border-color: var(--amarillo-hondo); }
+
+/* Etiqueta discreta que identifica que microfrontend pinta cada pantalla. */
+.sello-mf {
+  font-family: var(--fuente-mono);
+  font-size: 0.68rem;
+  color: var(--texto-tenue);
+  border: 1px solid var(--linea);
+  border-left: 3px solid var(--amarillo);
+  padding: 0.15rem 0.6rem;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ tabla */
+
+.tabla-envoltura { overflow-x: auto; }
+
+table.tabla { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+
+table.tabla th {
+  text-align: left;
+  font-weight: 800;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--texto-suave);
+  padding: 0.6rem 0.9rem;
+  background: var(--superficie-2);
+  border-bottom: 2px solid var(--tinta);
+  white-space: nowrap;
+}
+
+table.tabla td { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--linea); }
+table.tabla tbody tr:last-child td { border-bottom: none; }
+table.tabla tbody tr:hover { background: var(--amarillo-velo); }
+
+.num { font-variant-numeric: tabular-nums; }
+
+/* =====================================================================
+   Panel de reserva
+   ===================================================================== */
+
+.reserva-panel {
+  display: grid;
+  grid-template-columns: minmax(320px, 400px) 1fr;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-xl);
+  box-shadow: var(--sombra-lg);
+  overflow: hidden;
+}
+
+@media (max-width: 900px) { .reserva-panel { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------------- panel izquierdo */
+
+.panel-marca {
+  position: relative;
+  background: var(--tinta);
+  color: #fff;
+  padding: 1.5rem 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* Filete amarillo superior: el acento de marca, no un degradado decorativo. */
+.panel-marca::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--amarillo);
+}
+
+.panel-marca-encabezado { display: flex; align-items: center; gap: 0.7rem; }
+
+.panel-marca-logo {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: var(--radio-sm);
+  background: var(--amarillo);
+  color: var(--tinta);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 0.9rem;
+  letter-spacing: -0.05em;
+}
+
+.panel-marca-titulo {
+  font-size: 1.18rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.panel-marca-texto {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0.15rem 0 0;
+}
+
+.selector-marca { width: 100%; }
+
+.selector-marca select {
+  background: var(--tinta-2);
+  border: 1.5px solid var(--tinta-3);
+  color: #fff;
+  font-weight: 600;
+}
+
+.selector-marca select:focus { border-color: var(--amarillo); box-shadow: none; }
+.selector-marca select option { color: var(--texto); background: #fff; }
+
+/* Franja de datos de la cancha dentro del panel oscuro. */
+.datos-cancha {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--tinta-3);
+  border: 1px solid var(--tinta-3);
+}
+
+.dato-cancha { background: var(--tinta); padding: 0.55rem 0.7rem; }
+.dato-cancha strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  margin-top: 0.1rem;
+}
+
+/* ------------------------------------------------------------ calendario */
+
+.calendario { width: 100%; margin-top: 0.15rem; }
+
+.calendario-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.7rem;
+  border-bottom: 1px solid var(--tinta-3);
+  padding-bottom: 0.5rem;
+}
+
+.calendario-mes {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: inline-block;
+}
+
+.calendario-nav {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--tinta-3);
+  border-radius: var(--radio-sm);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+
+.calendario-nav:hover:not(:disabled) { background: var(--amarillo); color: var(--tinta); border-color: var(--amarillo); }
+.calendario-nav:disabled { opacity: 0.25; cursor: not-allowed; }
+
+.calendario-semana, .calendario-dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+
+.calendario-semana span {
+  text-align: center;
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.35);
+  padding-bottom: 0.35rem;
+}
+
+.dia {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--radio-sm);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.22);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: default;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.dia-vacio { visibility: hidden; }
+
+.dia-libre {
+  background: var(--tinta-2);
+  border-color: var(--tinta-3);
+  color: #fff;
+  cursor: pointer;
+}
+
+.dia-libre:hover { border-color: var(--amarillo); color: var(--amarillo); }
+.dia-libre:focus-visible { outline: 2px solid var(--amarillo); outline-offset: 1px; }
+
+.dia-elegido {
+  background: var(--amarillo);
+  border-color: var(--amarillo);
+  color: var(--tinta);
+  font-weight: 900;
+}
+
+.dia-elegido:hover { background: var(--amarillo-vivo); border-color: var(--amarillo-vivo); color: var(--tinta); }
+
+/* Marca del dia de hoy: un filete inferior, no un punto flotante. */
+.dia-hoy::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  width: 12px;
+  height: 2px;
+  background: currentColor;
+  opacity: 0.85;
+}
+
+.calendario-leyenda {
+  margin: 0.8rem 0 0;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* -------------------------------------------------------- panel derecho */
+
+.panel-horarios {
+  padding: 1.5rem 1.4rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.panel-fecha {
+  border-bottom: 2px solid var(--tinta);
+  padding-bottom: 0.6rem;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.panel-fecha::first-letter { text-transform: uppercase; }
+
+/* Recuento de bloques por estado: da contexto antes de leer la lista. */
+.resumen-dia { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+
+.resumen-dato { display: flex; flex-direction: column; gap: 0.1rem; }
+
+.resumen-dato strong {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.resumen-dato .rotulo { font-size: 0.62rem; letter-spacing: 0.12em; }
+.resumen-libre strong { color: var(--amarillo-tinta); }
+
+.panel-etiqueta {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--texto-tenue);
+  border-top: 1px solid var(--linea);
+  padding-top: 0.8rem;
+}
+
+.panel-dato, .panel-nota { font-size: 0.82rem; color: var(--texto-suave); margin: 0; }
+
+.lista-horarios {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 0.4rem;
+  scrollbar-width: thin;
+}
+
+.lista-horarios::-webkit-scrollbar { width: 6px; }
+.lista-horarios::-webkit-scrollbar-track { background: var(--superficie-2); }
+.lista-horarios::-webkit-scrollbar-thumb { background: var(--linea-fuerte); }
+
+.horario-fila {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+}
+
+.horario-fila-abierta { grid-template-columns: 1fr auto; }
+
+/* Cada horario es una barra con hora a la izquierda y estado a la derecha:
+   se escanea en vertical mucho mejor que una cuadricula de cajas. */
+.horario {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  border: 1.5px solid var(--linea);
+  border-left: 4px solid var(--linea-fuerte);
+  border-radius: var(--radio-sm);
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s;
+}
+
+.horario:hover:not(:disabled) { border-left-color: var(--amarillo); background: var(--amarillo-velo); }
+.horario:focus-visible { outline: 2px solid var(--amarillo-hondo); outline-offset: 2px; }
+
+.horario-nota {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--texto-tenue);
+}
+
+.horario-elegido {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  border-left-color: var(--amarillo);
+  color: #fff;
+}
+
+.horario-elegido .horario-nota { color: var(--amarillo); }
+
+.horario-confirmar {
+  min-height: 44px;
+  padding: 0 1.3rem;
+  border: 1.5px solid var(--amarillo);
+  border-radius: var(--radio-sm);
+  background: var(--amarillo);
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.horario-confirmar:hover:not(:disabled) { background: var(--amarillo-vivo); }
+.horario-confirmar:disabled { opacity: 0.7; cursor: progress; }
+
+/* Estados no reservables: visibles pero apagados y sin interaccion. */
+.horario-no { background: var(--superficie-2); color: var(--texto-tenue); cursor: not-allowed; font-weight: 600; }
+.horario-ocupado { border-left-color: #d98b8b; background: #fdf6f6; color: #6f3b3b; }
+.horario-bloqueado { border-left-color: #d9b45c; background: #fdf9ef; color: #6f5320; }
+.horario-mio { border-left-color: var(--exito); background: var(--exito-suave); color: #14532d; }
+
+/* Leyenda de estados de la lista. */
+.leyenda { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--texto-tenue); }
+.leyenda span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.leyenda i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+
+/* -------------------------------------------------------------- avisos */
+
+.aviso {
+  padding: 0.7rem 0.95rem;
+  border: 1px solid;
+  border-left-width: 4px;
+  border-radius: var(--radio-sm);
+  font-size: 0.87rem;
+}
+
+.aviso-error   { background: var(--peligro-suave); border-color: #f2c2c2; border-left-color: var(--peligro); color: #7f1d1d; }
+.aviso-exito   { background: var(--exito-suave);   border-color: #b7ebc6; border-left-color: var(--exito); color: #14532d; }
+.aviso-info    { background: var(--amarillo-velo); border-color: #eed9a0; border-left-color: var(--amarillo); color: #6b4e00; }
+.aviso-neutro  { background: var(--superficie-2);  border-color: var(--linea); border-left-color: var(--linea-fuerte); color: var(--texto-suave); }
+
+/* ---------------------------------------------------------------- KPI */
+
+.kpi {
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-top: 4px solid var(--amarillo);
+  border-radius: var(--radio);
+  padding: 1rem 1.15rem;
+  box-shadow: var(--sombra);
+}
+
+.kpi-etiqueta {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 800;
+  color: var(--texto-tenue);
+}
+
+.kpi-valor {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-top: 0.35rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  color: var(--tinta);
+}
+
+.kpi-nota { font-size: 0.76rem; color: var(--texto-suave); margin-top: 0.35rem; }
+
+/* --------------------------------------------------------- barra de datos */
+
+.barra-fila {
+  display: grid;
+  grid-template-columns: minmax(120px, 1.1fr) 3fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.3rem 0;
+}
+
+.barra-etiqueta { font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.barra-pista {
+  /* display:block es imprescindible: un <span> es inline por defecto y los
+     elementos inline ignoran width y height, con lo que la barra no se
+     dibujaria en absoluto. */
+  display: block;
+  height: 12px;
+  background: var(--superficie-2);
+  border: 1px solid var(--linea);
+  overflow: hidden;
+}
+
+.barra-relleno { display: block; height: 100%; background: var(--amarillo); transition: width 0.35s ease; }
+.barra-relleno.alterna { background: var(--tinta-3); }
+
+.barra-valor { font-size: 0.85rem; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 3.5rem; text-align: right; }
+
+/* ------------------------------------------------------------- utilidades */
+
+.silencio { color: var(--texto-suave); }
+.pequeno { font-size: 0.82rem; }
+.centrado { text-align: center; }
+.vacio { padding: 2.25rem 1rem; text-align: center; color: var(--texto-suave); font-size: 0.88rem; }
+
+.cargando {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--linea-fuerte);
+  border-top-color: var(--tinta);
+  border-radius: 50%;
+  animation: girar 0.7s linear infinite;
+}
+
+.cargando-claro { border-color: rgba(20, 22, 27, 0.25); border-top-color: var(--tinta); }
+
+@keyframes girar { to { transform: rotate(360deg); } }
+
+.pestanas { display: flex; gap: 1.5rem; border-bottom: 1px solid var(--linea); overflow-x: auto; overflow-y: hidden; }
+
+.pestana {
+  padding: 0.55rem 0;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--texto-tenue);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pestana:hover { color: var(--texto); }
+.pestana-activa { color: var(--texto); border-bottom-color: var(--amarillo); }
+
+/* =====================================================================
+   Identidad deportiva: hero amarillo con patron de iconos, banda
+   diagonal negra, buscador, tarjetas de cancha y rejilla de horas.
+   ===================================================================== */
+
+/* Patron de iconos deportivos dibujados a linea. Va como data-URI para que
+   cada microfrontend siga sin depender de ningun archivo externo. */
+:root {
+  --patron-negro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='230' viewBox='0 0 230 230' fill='none' stroke='%23000000' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='38' cy='40' r='17'/%3E%3Cpath d='M24 29c9 7 9 15 0 22M52 29c-9 7-9 15 0 22'/%3E%3Ccircle cx='172' cy='46' r='20'/%3E%3Cpath d='M152 46h40M172 26v40M158 32c8 8 8 20 0 28M186 32c-8 8-8 20 0 28'/%3E%3Cellipse cx='42' cy='152' rx='16' ry='21'/%3E%3Cpath d='M42 173v24'/%3E%3Cpath d='M30 145h24M30 157h24M36 134v37M48 134v37' stroke-width='1.4'/%3E%3Crect x='128' y='130' width='74' height='48'/%3E%3Cpath d='M165 130v48'/%3E%3Ccircle cx='165' cy='154' r='9'/%3E%3Ccircle cx='108' cy='100' r='10'/%3E%3Cpath d='M101 93l14 14M115 93l-14 14' stroke-width='1.6'/%3E%3C/svg%3E");
+  --patron-amarillo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='230' viewBox='0 0 230 230' fill='none' stroke='%23ffcc00' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='38' cy='40' r='17'/%3E%3Cpath d='M24 29c9 7 9 15 0 22M52 29c-9 7-9 15 0 22'/%3E%3Ccircle cx='172' cy='46' r='20'/%3E%3Cpath d='M152 46h40M172 26v40'/%3E%3Cellipse cx='42' cy='152' rx='16' ry='21'/%3E%3Cpath d='M42 173v24'/%3E%3Crect x='128' y='130' width='74' height='48'/%3E%3Cpath d='M165 130v48'/%3E%3Ccircle cx='165' cy='154' r='9'/%3E%3Ccircle cx='108' cy='100' r='10'/%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------------------------ hero */
+
+.hero {
+  position: relative;
+  border-radius: var(--radio-xl);
+  overflow: hidden;
+  padding: 4rem 1.5rem 3.4rem;
+  isolation: isolate;
+
+  /* Corte diagonal: amarillo arriba, negro abajo. Se dibuja como degradado
+     de paradas duras en vez de un elemento rotado, de modo que queda
+     recortado al propio bloque; y al ser un corte -y no una banda estrecha-
+     no puede cruzar el titular por mucho que se estreche la pantalla. */
+  background:
+    linear-gradient(-4deg, var(--tinta) 0 38%, transparent 38% 100%),
+    var(--amarillo);
+}
+
+/* Iconos deportivos sobre el amarillo. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--patron-negro);
+  background-size: 200px 200px;
+  opacity: 0.16;
+  z-index: -2;
+}
+
+/* Los mismos iconos en amarillo, recortados a la banda negra con una
+   mascara que repite exactamente el degradado del fondo. */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--patron-amarillo);
+  background-size: 200px 200px;
+  opacity: 0.5;
+  -webkit-mask-image: linear-gradient(-4deg, #000 0 38%, transparent 38% 100%);
+  mask-image: linear-gradient(-4deg, #000 0 38%, transparent 38% 100%);
+  z-index: -1;
+}
+
+.hero-contenido { position: relative; text-align: center; }
+
+/* Rotulo por ENCIMA del titular: en el pie chocaba con la banda diagonal. */
+.hero-rotulo {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(20, 22, 27, 0.55);
+  margin-bottom: 0.7rem;
+}
+
+.hero h1 {
+  font-size: clamp(1.55rem, 3.2vw, 2.45rem);
+  color: var(--tinta);
+  margin: 0 0 2.5rem;
+}
+
+/* -------------------------------------------------------------- buscador */
+
+.buscador {
+  display: flex;
+  align-items: stretch;
+  background: #fff;
+  border: 2px solid var(--tinta);
+  border-radius: var(--radio);
+  padding: 0.4rem;
+  max-width: 900px;
+  margin: 0 auto;
+  box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.6);
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.buscador-campo {
+  flex: 1 1 155px;
+  min-width: 0;
+  padding: 0.25rem 0.75rem;
+  border-right: 1px solid var(--linea);
+  text-align: left;
+}
+
+.buscador-campo:last-of-type { border-right: none; }
+
+.buscador-campo > label {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--texto-tenue);
+  margin-bottom: 0.05rem;
+}
+
+.buscador-campo select,
+.buscador-campo input {
+  border: none;
+  padding: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  background: transparent;
+  width: 100%;
+  color: var(--texto);
+}
+
+.buscador-campo select:focus,
+.buscador-campo input:focus { outline: none; box-shadow: none; }
+
+.buscador-btn {
+  flex: 0 0 auto;
+  padding: 0 1.5rem;
+  border: none;
+  border-radius: var(--radio-sm);
+  background: var(--amarillo);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 2px var(--tinta);
+  transition: background 0.14s, color 0.14s;
+}
+
+.buscador-btn:hover { background: var(--tinta); color: var(--amarillo); }
+
+/* ------------------------------------------------------ titulo de seccion */
+
+.titulo-seccion { display: flex; align-items: baseline; gap: 0.8rem; margin-bottom: 0.9rem; flex-wrap: wrap; }
+.titulo-seccion h2 { font-size: 1.28rem; font-weight: 900; letter-spacing: -0.035em; }
+.titulo-seccion span { font-size: 0.74rem; font-weight: 700; color: var(--texto-suave); }
+
+/* ------------------------------------------------------ tarjetas de cancha */
+
+.rejilla-canchas { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); }
+
+.tarjeta-cancha {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 2px solid var(--tinta);
+  border-radius: var(--radio);
+  overflow: hidden;
+  text-align: left;
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.14s, box-shadow 0.14s;
+}
+
+.tarjeta-cancha:hover { transform: translateY(-3px); box-shadow: 0 14px 26px -16px rgba(0, 0, 0, 0.7); }
+.tarjeta-cancha:focus-visible { outline: 3px solid var(--amarillo-hondo); outline-offset: 2px; }
+.tarjeta-cancha-activa { box-shadow: 0 0 0 4px var(--amarillo); }
+
+/* Cabecera ilustrada: el esquema real de la cancha, no una foto de archivo. */
+.cancha-lamina {
+  position: relative;
+  height: 118px;
+  background: var(--amarillo);
+  display: grid;
+  place-items: center;
+  border-bottom: 2px solid var(--tinta);
+  overflow: hidden;
+}
+
+/*
+ * La foto llena la lamina y se recorta centrada para dejar ver la superficie
+ * de juego. Va posicionada sobre la lamina (no como celda de su rejilla)
+ * porque la fila implicita se dimensiona por contenido: con un alto en
+ * porcentaje la imagen tomaria su tamano natural y desbordaria la tarjeta.
+ */
+.cancha-foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.cancha-chip {
+  position: absolute;
+  left: 0.5rem;
+  bottom: 0.5rem;
+  background: var(--tinta);
+  color: #fff;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+}
+
+.cancha-libres {
+  position: absolute;
+  right: 0.5rem;
+  top: 0.5rem;
+  background: #fff;
+  border: 2px solid var(--tinta);
+  color: var(--tinta);
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  padding: 0.15rem 0.45rem;
+}
+
+.cancha-cuerpo { padding: 0.75rem 0.9rem; flex: 1; }
+.cancha-nombre { font-size: 0.96rem; font-weight: 800; letter-spacing: -0.02em; }
+.cancha-deporte { font-size: 0.76rem; color: var(--texto-suave); }
+.cancha-linea {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+  font-size: 0.79rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.cancha-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.65rem 0.9rem;
+  border-top: 1px solid var(--linea);
+}
+
+.cancha-dato { font-size: 1.05rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; }
+.cancha-dato small {
+  display: block;
+  font-size: 0.57rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  color: var(--texto-tenue);
+  text-transform: uppercase;
+}
+
+/* ----------------------------------------------------- rejilla de horarios */
+
+.rejilla-horas { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(106px, 1fr)); }
+
+.hora-chip {
+  padding: 0.55rem 0.4rem;
+  border: 2px solid var(--tinta);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--tinta);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.hora-chip small {
+  display: block;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-top: 0.15rem;
+}
+
+.hora-libre:hover { background: var(--amarillo); }
+.hora-libre:focus-visible { outline: 3px solid var(--amarillo-hondo); outline-offset: 2px; }
+.hora-elegida { background: var(--amarillo); box-shadow: inset 0 0 0 3px var(--tinta); }
+
+.hora-ocupada { background: var(--tinta); border-color: var(--tinta); color: rgba(255, 255, 255, 0.55); cursor: not-allowed; }
+.hora-mia { background: var(--tinta); border-color: var(--amarillo); color: var(--amarillo); cursor: not-allowed; }
+.hora-bloqueada {
+  background: repeating-linear-gradient(45deg, #14161b 0 7px, #2b313d 7px 14px);
+  border-color: var(--tinta);
+  color: var(--amarillo);
+  cursor: not-allowed;
+}
+.hora-pasada { background: var(--superficie-2); border-color: var(--linea); color: var(--texto-tenue); cursor: not-allowed; }
+
+/* Barra de confirmacion que aparece al elegir una hora. */
+.barra-confirmar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  background: var(--tinta);
+  color: #fff;
+  border-radius: var(--radio-sm);
+}
+
+.barra-confirmar strong { font-size: 1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.barra-confirmar .rotulo { color: var(--amarillo); }

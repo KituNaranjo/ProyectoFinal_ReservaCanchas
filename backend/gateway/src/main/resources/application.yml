@@ -1,0 +1,66 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: ${CORS_ORIGENES:http://localhost:3000,http://localhost:3001,http://localhost:3002,http://localhost:3003}
+            allowedMethods: [GET, POST, PUT, PATCH, DELETE, OPTIONS]
+            allowedHeaders: '*'
+            allowCredentials: true
+            maxAge: 3600
+            
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_UNIQUE
+
+      routes:
+        # ------------------------------ ms-usuarios ------------------------------
+        - id: ms-usuarios-auth
+          uri: ${MS_USUARIOS_URL:http://localhost:8081}
+          predicates:
+            - Path=/api/auth/**
+        - id: ms-usuarios
+          uri: ${MS_USUARIOS_URL:http://localhost:8081}
+          predicates:
+            - Path=/api/usuarios/**
+
+        # ------------------------------- ms-canchas ------------------------------
+        - id: ms-canchas
+          uri: ${MS_CANCHAS_URL:http://localhost:8082}
+          predicates:
+            - Path=/api/canchas/**
+        - id: ms-canchas-deportes
+          uri: ${MS_CANCHAS_URL:http://localhost:8082}
+          predicates:
+            - Path=/api/deportes/**
+
+        # ------------------------------ ms-reservas ------------------------------
+        - id: ms-reservas
+          uri: ${MS_RESERVAS_URL:http://localhost:8083}
+          predicates:
+            - Path=/api/reservas/**
+        - id: ms-reservas-disponibilidad
+          uri: ${MS_RESERVAS_URL:http://localhost:8083}
+          predicates:
+            - Path=/api/disponibilidad/**
+
+        # ------------------------------ ms-reportes ------------------------------
+        - id: ms-reportes
+          uri: ${MS_REPORTES_URL:http://localhost:8084}
+          predicates:
+            - Path=/api/reportes/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO

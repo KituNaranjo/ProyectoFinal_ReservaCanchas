@@ -1,0 +1,233 @@
+# =====================================================================
+# Sistema de Reserva de Canchas Deportivas
+# Entorno completo de evaluacion: PostgreSQL + 4 microservicios +
+# API Gateway + 4 microfrontends (shell y remotes).
+#
+#   docker compose up -d --build      levanta todo
+#   docker compose logs -f ms-reservas  sigue el log de un servicio
+#   docker compose down -v            baja todo y borra los datos
+# =====================================================================
+
+name: reserva-canchas
+
+x-jwt: &jwt-secret
+  JWT_SECRET: clave-secreta-de-desarrollo-proyecto-canchas-2026-min-32-bytes
+
+x-cors: &cors-origenes
+  CORS_ORIGENES: ${CORS_ORIGENES:-http://localhost:3000,http://localhost:3001,http://localhost:3002,http://localhost:3003}
+
+services:
+
+  # ------------------------------------------------------------------
+  # Base de datos: una instancia con tres bases independientes, una por
+  # microservicio (patron Database per Service).
+  # ------------------------------------------------------------------
+  postgres:
+    image: postgres:16-alpine
+    container_name: canchas-postgres
+    environment:
+      POSTGRES_USER: canchas
+      POSTGRES_PASSWORD: canchas
+      POSTGRES_DB: canchas_admin
+      TZ: America/Guayaquil
+    ports:
+      - "${PUERTO_POSTGRES:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      # Los scripts de E4 se ejecutan en orden alfabetico la primera vez
+      # que arranca el contenedor (volumen vacio).
+      - ./db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U canchas -d canchas_admin"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [canchas-net]
+
+  # ------------------------------------------------------------------
+  # Microservicios Spring Boot
+  # ------------------------------------------------------------------
+  ms-usuarios:
+    build: ./backend/ms-usuarios
+    container_name: canchas-ms-usuarios
+    environment:
+      <<: [*jwt-secret, *cors-origenes]
+      DB_URL: jdbc:postgresql://postgres:5432/usuarios_db
+      DB_USER: canchas
+      DB_PASSWORD: canchas
+      JWT_EXPIRACION_MINUTOS: "480"
+      TZ: America/Guayaquil
+    ports:
+      - "${PUERTO_MS_USUARIOS:-8081}:8081"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8081/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+    networks: [canchas-net]
+
+  ms-canchas:
+    build: ./backend/ms-canchas
+    container_name: canchas-ms-canchas
+    environment:
+      <<: [*jwt-secret, *cors-origenes]
+      DB_URL: jdbc:postgresql://postgres:5432/canchas_db
+      DB_USER: canchas
+      DB_PASSWORD: canchas
+      TZ: America/Guayaquil
+    ports:
+      - "${PUERTO_MS_CANCHAS:-8082}:8082"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8082/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+    networks: [canchas-net]
+
+  ms-reservas:
+    build: ./backend/ms-reservas
+    container_name: canchas-ms-reservas
+    environment:
+      <<: [*jwt-secret, *cors-origenes]
+      DB_URL: jdbc:postgresql://postgres:5432/reservas_db
+      DB_USER: canchas
+      DB_PASSWORD: canchas
+      MS_CANCHAS_URL: http://ms-canchas:8082
+      MAX_RESERVAS_ACTIVAS: "3"     # RN-06
+      DIAS_ANTICIPACION: "30"
+      TZ: America/Guayaquil
+    ports:
+      - "${PUERTO_MS_RESERVAS:-8083}:8083"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ms-canchas:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8083/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+    networks: [canchas-net]
+
+  ms-reportes:
+    build: ./backend/ms-reportes
+    container_name: canchas-ms-reportes
+    environment:
+      <<: [*jwt-secret, *cors-origenes]
+      MS_CANCHAS_URL: http://ms-canchas:8082
+      MS_RESERVAS_URL: http://ms-reservas:8083
+      TZ: America/Guayaquil
+    ports:
+      - "${PUERTO_MS_REPORTES:-8084}:8084"
+    depends_on:
+      ms-canchas:
+        condition: service_started
+      ms-reservas:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8084/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+    networks: [canchas-net]
+
+  # ------------------------------------------------------------------
+  # API Gateway: punto de entrada unico de los microfrontends
+  # ------------------------------------------------------------------
+  gateway:
+    build: ./backend/gateway
+    container_name: canchas-gateway
+    environment:
+      <<: *cors-origenes
+      MS_USUARIOS_URL: http://ms-usuarios:8081
+      MS_CANCHAS_URL: http://ms-canchas:8082
+      MS_RESERVAS_URL: http://ms-reservas:8083
+      MS_REPORTES_URL: http://ms-reportes:8084
+      TZ: America/Guayaquil
+    ports:
+      - "${PUERTO_GATEWAY:-8080}:8080"
+    depends_on:
+      ms-usuarios:
+        condition: service_started
+      ms-canchas:
+        condition: service_started
+      ms-reservas:
+        condition: service_started
+      ms-reportes:
+        condition: service_started
+    networks: [canchas-net]
+
+  # ------------------------------------------------------------------
+  # Microfrontends (Module Federation)
+  #
+  # Cada uno se construye y se sirve por separado, y el shell carga los
+  # remotes en tiempo de ejecucion desde su propia URL publica.
+  # ------------------------------------------------------------------
+  mf-reservas:
+    build:
+      context: ./frontend/mf-reservas
+      args:
+        PUBLIC_URL: ${URL_MF_RESERVAS:-http://localhost:3001}
+        API_URL: ${URL_API:-http://localhost:8080}
+    container_name: canchas-mf-reservas
+    ports:
+      - "${PUERTO_MF_RESERVAS:-3001}:80"
+    networks: [canchas-net]
+
+  mf-administracion:
+    build:
+      context: ./frontend/mf-administracion
+      args:
+        PUBLIC_URL: ${URL_MF_ADMINISTRACION:-http://localhost:3002}
+        API_URL: ${URL_API:-http://localhost:8080}
+    container_name: canchas-mf-administracion
+    ports:
+      - "${PUERTO_MF_ADMINISTRACION:-3002}:80"
+    networks: [canchas-net]
+
+  mf-reportes:
+    build:
+      context: ./frontend/mf-reportes
+      args:
+        PUBLIC_URL: ${URL_MF_REPORTES:-http://localhost:3003}
+        API_URL: ${URL_API:-http://localhost:8080}
+    container_name: canchas-mf-reportes
+    ports:
+      - "${PUERTO_MF_REPORTES:-3003}:80"
+    networks: [canchas-net]
+
+  shell:
+    build:
+      context: ./frontend/shell
+      args:
+        PUBLIC_URL: ${URL_SHELL:-http://localhost:3000}
+        API_URL: ${URL_API:-http://localhost:8080}
+        MF_RESERVAS_URL: ${URL_MF_RESERVAS:-http://localhost:3001}
+        MF_ADMINISTRACION_URL: ${URL_MF_ADMINISTRACION:-http://localhost:3002}
+        MF_REPORTES_URL: ${URL_MF_REPORTES:-http://localhost:3003}
+    container_name: canchas-shell
+    ports:
+      - "${PUERTO_SHELL:-3000}:80"
+    depends_on:
+      - mf-reservas
+      - mf-administracion
+      - mf-reportes
+    networks: [canchas-net]
+
+volumes:
+  postgres-data:
+
+networks:
+  canchas-net:
+    driver: bridge

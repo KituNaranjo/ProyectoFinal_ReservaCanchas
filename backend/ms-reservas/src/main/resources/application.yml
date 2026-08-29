@@ -1,0 +1,44 @@
+server:
+  port: ${SERVER_PORT:8083}
+
+spring:
+  application:
+    name: ms-reservas
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/reservas_db}
+    username: ${DB_USER:canchas}
+    password: ${DB_PASSWORD:canchas}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:clave-secreta-de-desarrollo-proyecto-canchas-2026-min-32-bytes}
+  cors:
+    origenes: ${CORS_ORIGENES:http://localhost:3000,http://localhost:3001,http://localhost:3002,http://localhost:3003}
+  canchas:
+    # URL base del microservicio ms-canchas (integracion sincrona HTTP/REST)
+    url: ${MS_CANCHAS_URL:http://localhost:8082}
+    timeout-segundos: 5
+  reservas:
+    # RN-06: limite configurable de reservas activas simultaneas por usuario
+    max-activas-por-usuario: ${MAX_RESERVAS_ACTIVAS:3}
+    # Ventana maxima de anticipacion con la que se puede reservar
+    dias-anticipacion-maxima: ${DIAS_ANTICIPACION:30}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    ec.edu.maestria.canchas: INFO

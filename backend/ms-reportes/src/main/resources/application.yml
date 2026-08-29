@@ -1,0 +1,35 @@
+server:
+  port: ${SERVER_PORT:8084}
+
+spring:
+  application:
+    name: ms-reportes
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:clave-secreta-de-desarrollo-proyecto-canchas-2026-min-32-bytes}
+  cors:
+    origenes: ${CORS_ORIGENES:http://localhost:3000,http://localhost:3001,http://localhost:3002,http://localhost:3003}
+  # ms-reportes NO tiene base de datos propia: compone la informacion llamando
+  # a ms-reservas y ms-canchas, preservando la independencia de datos.
+  canchas:
+    url: ${MS_CANCHAS_URL:http://localhost:8082}
+  reservas:
+    url: ${MS_RESERVAS_URL:http://localhost:8083}
+  http:
+    timeout-segundos: 8
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    ec.edu.maestria.canchas: INFO

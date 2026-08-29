@@ -1,0 +1,48 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: ms-usuarios
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/usuarios_db}
+    username: ${DB_USER:canchas}
+    password: ${DB_PASSWORD:canchas}
+  jpa:
+    hibernate:
+      ddl-auto: validate   # El esquema lo crean los scripts DDL de E4, no Hibernate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+app:
+  jwt:
+    # En produccion este valor debe inyectarse por variable de entorno.
+    secret: ${JWT_SECRET:clave-secreta-de-desarrollo-proyecto-canchas-2026-min-32-bytes}
+    expiracion-minutos: ${JWT_EXPIRACION_MINUTOS:480}
+    emisor: ms-usuarios
+  cors:
+    origenes: ${CORS_ORIGENES:http://localhost:3000,http://localhost:3001,http://localhost:3002,http://localhost:3003}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+logging:
+  level:
+    ec.edu.maestria.canchas: INFO
