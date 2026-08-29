@@ -9,9 +9,6 @@ import io.swagger.v3.oas.models.security.SecurityScheme;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/**
- * Documentacion OpenAPI 3 expuesta en {@code /swagger-ui.html} (entregable E3).
- */
 @Configuration
 public class OpenApiConfig {
 

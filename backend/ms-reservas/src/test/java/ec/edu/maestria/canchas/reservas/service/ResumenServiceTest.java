@@ -19,13 +19,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/**
- * Agregacion que ms-reservas publica para ms-reportes.
- *
- * <p>Es el punto donde una suma mal hecha se propagaria a todos los
- * indicadores del tablero, asi que se comprueban los totales con datos
- * construidos a mano y resultados calculables a mano.</p>
- */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("ResumenService")
 class ResumenServiceTest {
@@ -59,7 +52,7 @@ class ResumenServiceTest {
         reserva.setCanchaNombre(cancha);
         reserva.setDeporteCodigo(deporte);
         reserva.setUsuarioId(2L);
-        reserva.setUsuarioEmail("carlos@mail.com");
+        reserva.setUsuarioEmail("carlos@gmail.com");
         reserva.setFecha(fecha);
         reserva.setHoraInicio(LocalTime.parse(inicio));
         reserva.setHoraFin(LocalTime.parse(fin));
@@ -117,9 +110,9 @@ class ResumenServiceTest {
     @DisplayName("una reserva cancelada no aporta minutos reservados")
     void minutosSoloDeLasEfectivas() {
         datos(List.of(
-                reserva(1L, "Padel 1", "PADEL", DIA_1, "19:00", "20:00", CONFIRMADA),   // 60 min
-                reserva(1L, "Padel 1", "PADEL", DIA_1, "20:00", "21:30", FINALIZADA),   // 90 min
-                reserva(1L, "Padel 1", "PADEL", DIA_1, "07:00", "09:00", CANCELADA)));  // no cuenta
+                reserva(1L, "Padel 1", "PADEL", DIA_1, "19:00", "20:00", CONFIRMADA),
+                reserva(1L, "Padel 1", "PADEL", DIA_1, "20:00", "21:30", FINALIZADA),
+                reserva(1L, "Padel 1", "PADEL", DIA_1, "07:00", "09:00", CANCELADA)));
 
         ResumenReservasResponse resumen = servicio.resumen(DIA_1, DIA_2);
 
@@ -131,8 +124,8 @@ class ResumenServiceTest {
     @DisplayName("los bloques de duracion distinta se suman por su duracion real")
     void duracionesHeterogeneas() {
         datos(List.of(
-                reserva(1L, "Padel 1", "PADEL", DIA_1, "19:00", "19:30", FINALIZADA),   //  30
-                reserva(1L, "Padel 1", "PADEL", DIA_1, "20:00", "22:00", FINALIZADA))); // 120
+                reserva(1L, "Padel 1", "PADEL", DIA_1, "19:00", "19:30", FINALIZADA),
+                reserva(1L, "Padel 1", "PADEL", DIA_1, "20:00", "22:00", FINALIZADA)));
 
         assertThat(servicio.resumen(DIA_1, DIA_2).totalMinutosReservados()).isEqualTo(150);
     }

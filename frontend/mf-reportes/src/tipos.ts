@@ -38,8 +38,6 @@ export interface Sesion {
   cerrarSesion: () => void;
 }
 
-// ------------------------------ modelos de los reportes --------------------
-
 export interface OcupacionCancha {
   canchaId: number;
   canchaNombre: string;

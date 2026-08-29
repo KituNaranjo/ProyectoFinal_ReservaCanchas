@@ -10,7 +10,6 @@ export interface Usuario {
   fechaCreacion?: string;
 }
 
-/** Error de la API ya normalizado: todos los microservicios responden asi. */
 export class ErrorApi extends Error {
   constructor(
     readonly estado: number,

@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { useSesion } from '../sesion';
 import type { ReactNode } from 'react';
+import marca from '../recursos/logo-marca.png';
 
 export default function Layout({ children }: { children: ReactNode }) {
   const { sesion, cerrarSesion } = useSesion();
@@ -24,16 +25,13 @@ export default function Layout({ children }: { children: ReactNode }) {
           className="contenedor fila-entre"
           style={{ paddingTop: '0.75rem', paddingBottom: '0.75rem' }}
         >
-          <div
-            style={{
-              fontSize: '1.15rem',
-              fontWeight: 900,
-              letterSpacing: '-0.03em',
-              textTransform: 'uppercase',
-            }}
-          >
-            <span style={{ fontWeight: 500 }}>Reserva</span>Canchas
-          </div>
+          <NavLink to="/reservas" style={{ display: 'flex', alignItems: 'center' }}>
+            <img
+              src={marca}
+              alt="Canchas Ya"
+              style={{ height: 30, width: 'auto', display: 'block' }}
+            />
+          </NavLink>
 
           <nav className="fila" style={{ gap: '1.6rem' }}>
             <Enlace a="/reservas" texto="Reservas" />

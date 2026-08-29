@@ -72,7 +72,6 @@ export function crearClienteApi(token: string, alExpirarToken?: () => void): Cli
   };
 }
 
-/** Llamada sin token, usada solo por el login y el registro. */
 export async function peticionPublica<T>(ruta: string, cuerpo: unknown): Promise<T> {
   let respuesta: Response;
   try {

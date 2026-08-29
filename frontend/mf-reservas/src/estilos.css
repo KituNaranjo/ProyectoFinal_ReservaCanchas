@@ -1,15 +1,3 @@
-/* =====================================================================
-   Sistema de diseno compartido — identidad amarillo / negro
-   ---------------------------------------------------------------------
-   Este archivo es identico en el shell y en los tres microfrontends. Se
-   duplica a proposito: cada microfrontend debe poder compilarse y
-   desplegarse por si solo, sin depender de un paquete comun publicado.
-
-   El amarillo nunca se usa como texto sobre blanco (no tiene contraste
-   suficiente): va como bloque de color con tinta negra encima, o como
-   acento sobre superficies oscuras.
-   ===================================================================== */
-
 :root {
   --tinta: #14161b;
   --tinta-2: #1e222b;
@@ -28,7 +16,7 @@
   --amarillo: #ffcc00;
   --amarillo-vivo: #ffd633;
   --amarillo-hondo: #e0a800;
-  --amarillo-tinta: #8a6400;   /* legible como texto sobre blanco */
+  --amarillo-tinta: #8a6400;
   --amarillo-velo: #fff8dd;
 
   --exito: #15803d;
@@ -79,7 +67,6 @@ p { margin: 0 0 0.75rem; }
 a { color: var(--texto); text-decoration: underline; text-underline-offset: 3px; }
 a:hover { color: var(--amarillo-tinta); }
 
-/* Micro-etiqueta en versalitas que encabeza cada bloque. */
 .rotulo {
   display: block;
   font-size: 0.68rem;
@@ -91,14 +78,9 @@ a:hover { color: var(--amarillo-tinta); }
 
 .rotulo-claro { color: rgba(255, 255, 255, 0.45); }
 
-/* ------------------------------------------------------------ estructura */
-
 .contenedor {
   width: 100%;
   max-width: 1180px;
-  /* width:100% es imprescindible: dentro de un contenedor flex en columna,
-     los margenes automaticos absorben el espacio libre y desactivan el
-     stretch, con lo que el bloque se encogeria al ancho de su contenido. */
   margin: 0 auto;
   padding: 0 1.5rem;
 }
@@ -111,11 +93,8 @@ a:hover { color: var(--amarillo-tinta); }
 
 .rejilla { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
 
-/* Cabecera de pantalla: filete amarillo, rotulo y titulo en caja alta. */
 .titular { border-left: 5px solid var(--amarillo); padding-left: 0.9rem; }
 .titular p { margin: 0.3rem 0 0; color: var(--texto-suave); font-size: 0.88rem; }
-
-/* ---------------------------------------------------------------- tarjeta */
 
 .tarjeta {
   background: var(--superficie);
@@ -145,8 +124,6 @@ a:hover { color: var(--amarillo-tinta); }
 }
 
 .tarjeta-sub { font-size: 0.8rem; color: var(--texto-suave); margin: 0.2rem 0 0; }
-
-/* ---------------------------------------------------------------- botones */
 
 .btn {
   display: inline-flex;
@@ -188,8 +165,6 @@ a:hover { color: var(--amarillo-tinta); }
 .btn-sm { padding: 0.3rem 0.65rem; font-size: 0.72rem; }
 .btn-bloque { width: 100%; }
 
-/* ---------------------------------------------------------- formularios */
-
 .campo { display: flex; flex-direction: column; gap: 0.3rem; }
 
 .campo > label {
@@ -224,8 +199,6 @@ input:focus, select:focus, textarea:focus {
   align-items: end;
 }
 
-/* ------------------------------------------------------------------ chips */
-
 .chips { display: flex; gap: 0.4rem; flex-wrap: wrap; }
 
 .chip {
@@ -251,8 +224,6 @@ input:focus, select:focus, textarea:focus {
   color: var(--tinta);
 }
 
-/* -------------------------------------------------------------- insignias */
-
 .insignia {
   display: inline-flex;
   align-items: center;
@@ -274,7 +245,6 @@ input:focus, select:focus, textarea:focus {
 .insignia-neutra { background: var(--superficie-2); color: var(--texto-suave); border-color: var(--linea); }
 .insignia-marca  { background: var(--amarillo); color: var(--tinta); border-color: var(--amarillo-hondo); }
 
-/* Etiqueta discreta que identifica que microfrontend pinta cada pantalla. */
 .sello-mf {
   font-family: var(--fuente-mono);
   font-size: 0.68rem;
@@ -284,8 +254,6 @@ input:focus, select:focus, textarea:focus {
   padding: 0.15rem 0.6rem;
   white-space: nowrap;
 }
-
-/* ------------------------------------------------------------------ tabla */
 
 .tabla-envoltura { overflow-x: auto; }
 
@@ -310,10 +278,6 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
 
 .num { font-variant-numeric: tabular-nums; }
 
-/* =====================================================================
-   Panel de reserva
-   ===================================================================== */
-
 .reserva-panel {
   display: grid;
   grid-template-columns: minmax(320px, 400px) 1fr;
@@ -326,8 +290,6 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
 
 @media (max-width: 900px) { .reserva-panel { grid-template-columns: 1fr; } }
 
-/* ------------------------------------------------------- panel izquierdo */
-
 .panel-marca {
   position: relative;
   background: var(--tinta);
@@ -338,7 +300,6 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
   gap: 0.9rem;
 }
 
-/* Filete amarillo superior: el acento de marca, no un degradado decorativo. */
 .panel-marca::before {
   content: '';
   position: absolute;
@@ -389,7 +350,6 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
 .selector-marca select:focus { border-color: var(--amarillo); box-shadow: none; }
 .selector-marca select option { color: var(--texto); background: #fff; }
 
-/* Franja de datos de la cancha dentro del panel oscuro. */
 .datos-cancha {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -406,8 +366,6 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
   font-variant-numeric: tabular-nums;
   margin-top: 0.1rem;
 }
-
-/* ------------------------------------------------------------ calendario */
 
 .calendario { width: 100%; margin-top: 0.15rem; }
 
@@ -497,7 +455,6 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
 
 .dia-elegido:hover { background: var(--amarillo-vivo); border-color: var(--amarillo-vivo); color: var(--tinta); }
 
-/* Marca del dia de hoy: un filete inferior, no un punto flotante. */
 .dia-hoy::after {
   content: '';
   position: absolute;
@@ -515,8 +472,6 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
   letter-spacing: 0.08em;
   color: rgba(255, 255, 255, 0.35);
 }
-
-/* -------------------------------------------------------- panel derecho */
 
 .panel-horarios {
   padding: 1.5rem 1.4rem 1.6rem;
@@ -536,7 +491,6 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
 
 .panel-fecha::first-letter { text-transform: uppercase; }
 
-/* Recuento de bloques por estado: da contexto antes de leer la lista. */
 .resumen-dia { display: flex; gap: 1.4rem; flex-wrap: wrap; }
 
 .resumen-dato { display: flex; flex-direction: column; gap: 0.1rem; }
@@ -585,8 +539,6 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
 
 .horario-fila-abierta { grid-template-columns: 1fr auto; }
 
-/* Cada horario es una barra con hora a la izquierda y estado a la derecha:
-   se escanea en vertical mucho mejor que una cuadricula de cajas. */
 .horario {
   display: flex;
   align-items: center;
@@ -650,18 +602,14 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
 .horario-confirmar:hover:not(:disabled) { background: var(--amarillo-vivo); }
 .horario-confirmar:disabled { opacity: 0.7; cursor: progress; }
 
-/* Estados no reservables: visibles pero apagados y sin interaccion. */
 .horario-no { background: var(--superficie-2); color: var(--texto-tenue); cursor: not-allowed; font-weight: 600; }
 .horario-ocupado { border-left-color: #d98b8b; background: #fdf6f6; color: #6f3b3b; }
 .horario-bloqueado { border-left-color: #d9b45c; background: #fdf9ef; color: #6f5320; }
 .horario-mio { border-left-color: var(--exito); background: var(--exito-suave); color: #14532d; }
 
-/* Leyenda de estados de la lista. */
 .leyenda { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--texto-tenue); }
 .leyenda span { display: inline-flex; align-items: center; gap: 0.35rem; }
 .leyenda i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
-
-/* -------------------------------------------------------------- avisos */
 
 .aviso {
   padding: 0.7rem 0.95rem;
@@ -675,8 +623,6 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
 .aviso-exito   { background: var(--exito-suave);   border-color: #b7ebc6; border-left-color: var(--exito); color: #14532d; }
 .aviso-info    { background: var(--amarillo-velo); border-color: #eed9a0; border-left-color: var(--amarillo); color: #6b4e00; }
 .aviso-neutro  { background: var(--superficie-2);  border-color: var(--linea); border-left-color: var(--linea-fuerte); color: var(--texto-suave); }
-
-/* ---------------------------------------------------------------- KPI */
 
 .kpi {
   background: var(--superficie);
@@ -707,8 +653,6 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
 
 .kpi-nota { font-size: 0.76rem; color: var(--texto-suave); margin-top: 0.35rem; }
 
-/* --------------------------------------------------------- barra de datos */
-
 .barra-fila {
   display: grid;
   grid-template-columns: minmax(120px, 1.1fr) 3fr auto;
@@ -720,9 +664,6 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
 .barra-etiqueta { font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .barra-pista {
-  /* display:block es imprescindible: un <span> es inline por defecto y los
-     elementos inline ignoran width y height, con lo que la barra no se
-     dibujaria en absoluto. */
   display: block;
   height: 12px;
   background: var(--superficie-2);
@@ -734,8 +675,6 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
 .barra-relleno.alterna { background: var(--tinta-3); }
 
 .barra-valor { font-size: 0.85rem; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 3.5rem; text-align: right; }
-
-/* ------------------------------------------------------------- utilidades */
 
 .silencio { color: var(--texto-suave); }
 .pequeno { font-size: 0.82rem; }
@@ -777,19 +716,10 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
 .pestana:hover { color: var(--texto); }
 .pestana-activa { color: var(--texto); border-bottom-color: var(--amarillo); }
 
-/* =====================================================================
-   Identidad deportiva: hero amarillo con patron de iconos, banda
-   diagonal negra, buscador, tarjetas de cancha y rejilla de horas.
-   ===================================================================== */
-
-/* Patron de iconos deportivos dibujados a linea. Va como data-URI para que
-   cada microfrontend siga sin depender de ningun archivo externo. */
 :root {
   --patron-negro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='230' viewBox='0 0 230 230' fill='none' stroke='%23000000' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='38' cy='40' r='17'/%3E%3Cpath d='M24 29c9 7 9 15 0 22M52 29c-9 7-9 15 0 22'/%3E%3Ccircle cx='172' cy='46' r='20'/%3E%3Cpath d='M152 46h40M172 26v40M158 32c8 8 8 20 0 28M186 32c-8 8-8 20 0 28'/%3E%3Cellipse cx='42' cy='152' rx='16' ry='21'/%3E%3Cpath d='M42 173v24'/%3E%3Cpath d='M30 145h24M30 157h24M36 134v37M48 134v37' stroke-width='1.4'/%3E%3Crect x='128' y='130' width='74' height='48'/%3E%3Cpath d='M165 130v48'/%3E%3Ccircle cx='165' cy='154' r='9'/%3E%3Ccircle cx='108' cy='100' r='10'/%3E%3Cpath d='M101 93l14 14M115 93l-14 14' stroke-width='1.6'/%3E%3C/svg%3E");
   --patron-amarillo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='230' viewBox='0 0 230 230' fill='none' stroke='%23ffcc00' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='38' cy='40' r='17'/%3E%3Cpath d='M24 29c9 7 9 15 0 22M52 29c-9 7-9 15 0 22'/%3E%3Ccircle cx='172' cy='46' r='20'/%3E%3Cpath d='M152 46h40M172 26v40'/%3E%3Cellipse cx='42' cy='152' rx='16' ry='21'/%3E%3Cpath d='M42 173v24'/%3E%3Crect x='128' y='130' width='74' height='48'/%3E%3Cpath d='M165 130v48'/%3E%3Ccircle cx='165' cy='154' r='9'/%3E%3Ccircle cx='108' cy='100' r='10'/%3E%3C/svg%3E");
 }
-
-/* ------------------------------------------------------------------ hero */
 
 .hero {
   position: relative;
@@ -798,16 +728,11 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
   padding: 4rem 1.5rem 3.4rem;
   isolation: isolate;
 
-  /* Corte diagonal: amarillo arriba, negro abajo. Se dibuja como degradado
-     de paradas duras en vez de un elemento rotado, de modo que queda
-     recortado al propio bloque; y al ser un corte -y no una banda estrecha-
-     no puede cruzar el titular por mucho que se estreche la pantalla. */
   background:
     linear-gradient(-4deg, var(--tinta) 0 38%, transparent 38% 100%),
     var(--amarillo);
 }
 
-/* Iconos deportivos sobre el amarillo. */
 .hero::before {
   content: '';
   position: absolute;
@@ -818,8 +743,6 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
   z-index: -2;
 }
 
-/* Los mismos iconos en amarillo, recortados a la banda negra con una
-   mascara que repite exactamente el degradado del fondo. */
 .hero::after {
   content: '';
   position: absolute;
@@ -834,7 +757,6 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
 
 .hero-contenido { position: relative; text-align: center; }
 
-/* Rotulo por ENCIMA del titular: en el pie chocaba con la banda diagonal. */
 .hero-rotulo {
   display: block;
   font-size: 0.7rem;
@@ -850,8 +772,6 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
   color: var(--tinta);
   margin: 0 0 2.5rem;
 }
-
-/* -------------------------------------------------------------- buscador */
 
 .buscador {
   display: flex;
@@ -920,13 +840,9 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
 
 .buscador-btn:hover { background: var(--tinta); color: var(--amarillo); }
 
-/* ------------------------------------------------------ titulo de seccion */
-
 .titulo-seccion { display: flex; align-items: baseline; gap: 0.8rem; margin-bottom: 0.9rem; flex-wrap: wrap; }
 .titulo-seccion h2 { font-size: 1.28rem; font-weight: 900; letter-spacing: -0.035em; }
 .titulo-seccion span { font-size: 0.74rem; font-weight: 700; color: var(--texto-suave); }
-
-/* ------------------------------------------------------ tarjetas de cancha */
 
 .rejilla-canchas { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); }
 
@@ -948,7 +864,6 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
 .tarjeta-cancha:focus-visible { outline: 3px solid var(--amarillo-hondo); outline-offset: 2px; }
 .tarjeta-cancha-activa { box-shadow: 0 0 0 4px var(--amarillo); }
 
-/* Cabecera ilustrada: el esquema real de la cancha, no una foto de archivo. */
 .cancha-lamina {
   position: relative;
   height: 118px;
@@ -959,12 +874,6 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
   overflow: hidden;
 }
 
-/*
- * La foto llena la lamina y se recorta centrada para dejar ver la superficie
- * de juego. Va posicionada sobre la lamina (no como celda de su rejilla)
- * porque la fila implicita se dimensiona por contenido: con un alto en
- * porcentaje la imagen tomaria su tamano natural y desbordaria la tarjeta.
- */
 .cancha-foto {
   position: absolute;
   inset: 0;
@@ -1033,8 +942,6 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
   text-transform: uppercase;
 }
 
-/* ----------------------------------------------------- rejilla de horarios */
-
 .rejilla-horas { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(106px, 1fr)); }
 
 .hora-chip {
@@ -1076,7 +983,6 @@ table.tabla tbody tr:hover { background: var(--amarillo-velo); }
 }
 .hora-pasada { background: var(--superficie-2); border-color: var(--linea); color: var(--texto-tenue); cursor: not-allowed; }
 
-/* Barra de confirmacion que aparece al elegir una hora. */
 .barra-confirmar {
   display: flex;
   align-items: center;

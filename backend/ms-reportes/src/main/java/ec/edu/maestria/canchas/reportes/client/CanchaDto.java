@@ -13,7 +13,7 @@ public record CanchaDto(Long id,
                         String ubicacion,
                         boolean activa) {
 
-long minutosReservablesPorDia() {
+    public long minutosReservablesPorDia() {
         if (duracionBloqueMinutos == null || duracionBloqueMinutos <= 0) {
             return 0;
         }

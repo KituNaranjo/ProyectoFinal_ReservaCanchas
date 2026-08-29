@@ -1,11 +1,5 @@
--- =====================================================================
--- E4 · Script 02 — DDL de canchas_db  (microservicio: ms-canchas)
--- =====================================================================
 \connect canchas_db
 
--- ---------------------------------------------------------------------
--- deporte: catálogo de deportes soportados (pádel, tenis, básquet)
--- ---------------------------------------------------------------------
 CREATE TABLE deporte (
     id     BIGSERIAL   PRIMARY KEY,
     codigo VARCHAR(20) NOT NULL,
@@ -13,9 +7,6 @@ CREATE TABLE deporte (
     CONSTRAINT uq_deporte_codigo UNIQUE (codigo)
 );
 
--- ---------------------------------------------------------------------
--- cancha: catálogo de canchas y su horario de atención (RN-07)
--- ---------------------------------------------------------------------
 CREATE TABLE cancha (
     id                      BIGSERIAL    PRIMARY KEY,
     nombre                  VARCHAR(80)  NOT NULL,
@@ -35,9 +26,6 @@ CREATE TABLE cancha (
 CREATE INDEX ix_cancha_deporte ON cancha (deporte_id);
 CREATE INDEX ix_cancha_activa  ON cancha (activa);
 
--- ---------------------------------------------------------------------
--- bloqueo_mantenimiento: franjas en que la cancha no admite reservas
--- ---------------------------------------------------------------------
 CREATE TABLE bloqueo_mantenimiento (
     id             BIGSERIAL    PRIMARY KEY,
     cancha_id      BIGINT       NOT NULL,

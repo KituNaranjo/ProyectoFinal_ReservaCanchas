@@ -18,8 +18,8 @@ Cuando los servicios estén `healthy`, abra <http://localhost:3000>.
 
 | Cuenta | Contraseña | Rol |
 |---|---|---|
-| `admin@canchas.com` | `Admin123!` | Administrador |
-| `carlos@mail.com` | `User123!` | Usuario final |
+| `admin@canchasya.com` | `Admin123!` | Administrador |
+| `carlos@gmail.com` | `User123!` | Usuario final |
 
 > ¿El puerto 8080 ocupado? Copie `.env.ejemplo` a `.env`, cambie `PUERTO_GATEWAY` y `URL_API`, y vuelva a ejecutar con `--build`. Ver [E5, sección 6](docs/E5-Manual-Despliegue.md#6-cambiar-los-puertos).
 
@@ -158,11 +158,9 @@ Ambos scripts devuelven código distinto de cero si algo falla, así que se pued
 
 | Código | Entregable | Ubicación |
 |---|---|---|
-| E1 | Documento de arquitectura | [`docs/E1-Arquitectura.md`](docs/E1-Arquitectura.md) |
+| E1 | Documento de arquitectura | [`docs/pdf/E1-Arquitectura.pdf`](docs/pdf/E1-Arquitectura.pdf) · fuente en [`docs/E1-Arquitectura.md`](docs/E1-Arquitectura.md) |
 | E2 | Shell y microfrontends integrados | `frontend/` |
 | E3 | Microservicios documentados y colección de pruebas | `backend/` · `docs/coleccion-pruebas.postman.json` · `docs/pruebas-unitarias.sh` · `docs/pruebas-e2e.sh` |
 | E4 | Scripts DDL y datos de prueba | `db/` |
-| E5 | Manual de despliegue | [`docs/E5-Manual-Despliegue.md`](docs/E5-Manual-Despliegue.md) |
+| E5 | Manual de despliegue | [`docs/pdf/E5-Manual-Despliegue.pdf`](docs/pdf/E5-Manual-Despliegue.pdf) · fuente en [`docs/E5-Manual-Despliegue.md`](docs/E5-Manual-Despliegue.md) |
 | E6 | Presentación y demostración | Guion sugerido en [E5, sección 11](docs/E5-Manual-Despliegue.md#11-guion-sugerido-para-la-demostración) |
-
-El alcance funcional de referencia está en [`Alcance_Funcional_Reserva_Canchas_v2.md`](Alcance_Funcional_Reserva_Canchas_v2.md).

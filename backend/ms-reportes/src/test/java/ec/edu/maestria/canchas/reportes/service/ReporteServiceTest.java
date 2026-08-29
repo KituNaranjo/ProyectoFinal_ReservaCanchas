@@ -36,7 +36,7 @@ class ReporteServiceTest {
     @Mock private OrigenDatosClient origen;
     private ReporteService servicio;
     private static final LocalDate DESDE = LocalDate.of(2026, 8, 1);
-    private static final LocalDate HASTA = LocalDate.of(2026, 8, 2);   // 2 dias
+    private static final LocalDate HASTA = LocalDate.of(2026, 8, 2);
 
     private static CanchaDto cancha(long id, String nombre, String deporte, boolean activa) {
         return new CanchaDto(id, nombre, deporte, deporte, LocalTime.of(7, 0), LocalTime.of(22, 0),
@@ -186,7 +186,6 @@ class ReporteServiceTest {
         @Test
         @DisplayName("la tasa es cancelaciones sobre el total de reservas registradas")
         void tasaDeCancelacion() {
-            // 8 efectivas + 2 canceladas = 10 registradas => 20 %.
             when(origen.resumenDeReservas(any(), any())).thenReturn(new ResumenReservasDto(
                     DESDE, HASTA, 8, 2, 480,
                     List.of(agregado(1L, "Padel 1", "PADEL", 8, 0, 2, 480)),
@@ -228,7 +227,6 @@ class ReporteServiceTest {
             List<ResumenCanchaDto> agregados = new java.util.ArrayList<>();
             for (int i = 1; i <= cuantas; i++) {
                 canchas.add(cancha(i, "Cancha " + i, "PADEL", true));
-                // La cancha 1 es la mas demandada, la ultima la que menos.
                 long reservas = cuantas - i + 1L;
                 agregados.add(agregado(i, "Cancha " + i, "PADEL", reservas, 0, 0, reservas * 60));
             }
@@ -298,7 +296,6 @@ class ReporteServiceTest {
             assertThat(demanda.menorDemanda()).isEmpty();
         }
     }
-
 
     @Nested
     @DisplayName("tablero")

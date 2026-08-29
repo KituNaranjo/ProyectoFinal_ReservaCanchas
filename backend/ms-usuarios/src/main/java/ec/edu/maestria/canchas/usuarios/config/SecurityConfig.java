@@ -20,12 +20,6 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
-/**
- * Seguridad stateless basada en JWT.
- *
- * <p>Solo el registro y el login son publicos; todo lo demas exige un token
- * valido y, cuando corresponde, el rol ADMINISTRADOR (via {@code @PreAuthorize}).</p>
- */
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {
@@ -37,8 +31,6 @@ public class SecurityConfig {
             "/swagger-ui/**",
             "/swagger-ui.html",
             "/actuator/health/**",
-            // /error se permite porque Spring reenvia aqui internamente; sin
-            // esta excepcion un 403 acabaria convertido en un 401 enganoso.
             "/error"
     };
 

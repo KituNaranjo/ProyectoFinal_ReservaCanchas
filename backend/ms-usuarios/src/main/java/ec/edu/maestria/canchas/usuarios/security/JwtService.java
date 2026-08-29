@@ -15,13 +15,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-/**
- * Emision y verificacion de tokens JWT firmados con HMAC-SHA256.
- *
- * <p>ms-usuarios es el unico emisor. Los microservicios ms-canchas, ms-reservas
- * y ms-reportes comparten la misma clave y solo verifican la firma, lo que evita
- * una llamada remota de validacion en cada peticion.</p>
- */
 @Service
 public class JwtService {
 
@@ -35,7 +28,6 @@ public class JwtService {
         this.clave = Keys.hmacShaKeyFor(propiedades.secret().getBytes(StandardCharsets.UTF_8));
     }
 
-    /** Genera el token de acceso para un usuario ya autenticado. */
     public String generarToken(Usuario usuario) {
         Instant ahora = Instant.now();
         Instant expira = ahora.plus(Duration.ofMinutes(propiedades.expiracionMinutos()));
@@ -51,16 +43,10 @@ public class JwtService {
                 .compact();
     }
 
-    /** Segundos de vigencia del token, para informarlos al cliente. */
     public long segundosDeVigencia() {
         return Duration.ofMinutes(propiedades.expiracionMinutos()).toSeconds();
     }
 
-    /**
-     * Verifica firma y vigencia del token.
-     *
-     * @return la identidad contenida en el token, o {@code null} si es invalido.
-     */
     public UsuarioAutenticado verificar(String token) {
         try {
             Claims claims = Jwts.parser()

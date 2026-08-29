@@ -5,7 +5,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.LocalDateTime;
 import java.util.List;
 
-/** Formato unico de error de la API, comun a los cuatro microservicios. */
 @Schema(description = "Respuesta de error de la API")
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record ApiError(LocalDateTime marcaTiempo,

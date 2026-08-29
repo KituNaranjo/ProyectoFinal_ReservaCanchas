@@ -24,20 +24,6 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Creacion, consulta y cancelacion de reservas.
- *
- * <p>Aqui viven las reglas de negocio del alcance funcional:</p>
- * <ul>
- *   <li>RN-01: la reserva ocupa un bloque de la grilla de la cancha.</li>
- *   <li>RN-02: no se admite solapamiento sobre el mismo bloque.</li>
- *   <li>RN-03: cancela el dueno de la reserva o un administrador.</li>
- *   <li>RN-04: no se cancelan reservas ya iniciadas.</li>
- *   <li>RN-05: al cancelar, el bloque queda libre de inmediato.</li>
- *   <li>RN-06: tope configurable de reservas activas por usuario.</li>
- *   <li>RN-08: toda reserva tiene estado Confirmada, Cancelada o Finalizada.</li>
- * </ul>
- */
 @Service
 public class ReservaService {
 
@@ -57,8 +43,6 @@ public class ReservaService {
         this.canchasClient = canchasClient;
         this.propiedades = propiedades;
     }
-
-    // ------------------------------------------------------------------ crear
 
     @Transactional
     public ReservaResponse crear(CrearReservaRequest solicitud, UsuarioAutenticado usuario) {
@@ -84,8 +68,6 @@ public class ReservaService {
         try {
             reservaRepository.saveAndFlush(reserva);
         } catch (DataIntegrityViolationException e) {
-            // RN-02: el indice unico parcial de la base cierra la ventana de
-            // carrera entre dos solicitudes simultaneas sobre el mismo bloque.
             throw new ReglaNegocioException("El bloque " + solicitud.horaInicio()
                     + " de " + cancha.nombre() + " acaba de ser reservado por otro usuario");
         }
@@ -113,7 +95,6 @@ public class ReservaService {
         }
     }
 
-    /** RN-01: la hora solicitada debe coincidir con el inicio de un bloque de la grilla. */
     private LocalTime validarBloque(CanchaDto cancha, LocalDate fecha, LocalTime horaInicio) {
         if (!GrillaHoraria.esInicioDeBloque(cancha, horaInicio)) {
             throw new ReglaNegocioException("La hora " + horaInicio + " no corresponde a un bloque valido de "
@@ -137,7 +118,6 @@ public class ReservaService {
                 });
     }
 
-    /** RN-06: tope configurable de reservas confirmadas y futuras por usuario. */
     private void validarTopeDeReservasActivas(UsuarioAutenticado usuario) {
         long activas = reservaRepository.contarActivas(usuario.id(), LocalDate.now(), LocalTime.now());
         if (activas >= propiedades.maxActivasPorUsuario()) {
@@ -146,7 +126,6 @@ public class ReservaService {
         }
     }
 
-    /** RN-02: comprobacion previa para devolver un mensaje claro antes de tocar la base. */
     private void validarBloqueLibre(CrearReservaRequest solicitud) {
         boolean ocupado = !reservaRepository.findByCanchaIdAndFechaAndEstado_IdOrderByHoraInicioAsc(
                         solicitud.canchaId(), solicitud.fecha(), EstadoReserva.ID_CONFIRMADA).stream()
@@ -158,13 +137,6 @@ public class ReservaService {
         }
     }
 
-    // -------------------------------------------------------------- cancelar
-
-    /**
-     * Cancela una reserva. RN-03 decide quien puede hacerlo y RN-04 impide
-     * cancelar una reserva que ya comenzo. Al pasar a CANCELADA la fila sale
-     * del indice unico parcial y el bloque queda libre (RN-05).
-     */
     @Transactional
     public ReservaResponse cancelar(Long reservaId, CancelarReservaRequest solicitud,
                                     UsuarioAutenticado usuario) {
@@ -199,9 +171,6 @@ public class ReservaService {
                 : "Cancelada por el usuario";
     }
 
-    // -------------------------------------------------------------- consultas
-
-    /** Historial completo del usuario autenticado. */
     @Transactional(readOnly = true)
     public List<ReservaResponse> misReservas(UsuarioAutenticado usuario) {
         return reservaRepository.findByUsuarioIdOrderByFechaDescHoraInicioDesc(usuario.id()).stream()
@@ -209,10 +178,6 @@ public class ReservaService {
                 .toList();
     }
 
-    /**
-     * Listado global para el administrador, con filtros opcionales por cancha
-     * y por estado dentro del rango de fechas indicado.
-     */
     @Transactional(readOnly = true)
     public List<ReservaResponse> listar(LocalDate desde, LocalDate hasta, Long canchaId,
                                         String estadoCodigo, UsuarioAutenticado usuario) {
@@ -234,12 +199,6 @@ public class ReservaService {
         return ReservaResponse.desde(reserva, esCancelable(reserva, usuario));
     }
 
-    // ------------------------------------------------------------------ RN-08
-
-    /**
-     * Marca como FINALIZADA toda reserva confirmada cuyo bloque ya termino.
-     * Se ejecuta periodicamente y tambien al arrancar el microservicio.
-     */
     @Transactional
     public int finalizarVencidas() {
         int actualizadas = reservaRepository.finalizarVencidas(LocalDate.now(), LocalTime.now());
@@ -249,9 +208,6 @@ public class ReservaService {
         return actualizadas;
     }
 
-    // ----------------------------------------------------------------- apoyo
-
-    /** RN-03 + RN-04 evaluadas juntas, tal como las necesita el frontend. */
     private boolean esCancelable(Reserva reserva, UsuarioAutenticado usuario) {
         return reserva.estaConfirmada()
                 && reserva.inicio().isAfter(LocalDateTime.now())

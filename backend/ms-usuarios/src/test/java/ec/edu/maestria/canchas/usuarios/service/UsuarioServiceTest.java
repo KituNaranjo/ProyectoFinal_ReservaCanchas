@@ -17,9 +17,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/**
- * Administracion del padron de usuarios.
- */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("UsuarioService")
 class UsuarioServiceTest {
@@ -55,7 +52,7 @@ class UsuarioServiceTest {
     @Test
     @DisplayName("inactivar a otro usuario cambia su estado")
     void inactivaAOtro() {
-        Usuario carlos = usuario(ID_CARLOS, "carlos@mail.com", true, Rol.USUARIO_FINAL);
+        Usuario carlos = usuario(ID_CARLOS, "carlos@gmail.com", true, Rol.USUARIO_FINAL);
         when(usuarioRepository.findById(ID_CARLOS)).thenReturn(Optional.of(carlos));
 
         assertThat(servicio.cambiarEstado(ID_CARLOS, false, ID_ADMIN).activo()).isFalse();
@@ -65,7 +62,7 @@ class UsuarioServiceTest {
     @Test
     @DisplayName("un administrador no puede inactivar su propia cuenta")
     void noSeAutoInactiva() {
-        Usuario admin = usuario(ID_ADMIN, "admin@canchas.com", true, Rol.ADMINISTRADOR);
+        Usuario admin = usuario(ID_ADMIN, "admin@canchasya.com", true, Rol.ADMINISTRADOR);
         when(usuarioRepository.findById(ID_ADMIN)).thenReturn(Optional.of(admin));
 
         assertThatThrownBy(() -> servicio.cambiarEstado(ID_ADMIN, false, ID_ADMIN))
@@ -77,7 +74,7 @@ class UsuarioServiceTest {
     @Test
     @DisplayName("un administrador si puede reactivar su propia cuenta")
     void siPuedeAutoActivarse() {
-        Usuario admin = usuario(ID_ADMIN, "admin@canchas.com", false, Rol.ADMINISTRADOR);
+        Usuario admin = usuario(ID_ADMIN, "admin@canchasya.com", false, Rol.ADMINISTRADOR);
         when(usuarioRepository.findById(ID_ADMIN)).thenReturn(Optional.of(admin));
 
         assertThat(servicio.cambiarEstado(ID_ADMIN, true, ID_ADMIN).activo()).isTrue();
@@ -86,7 +83,7 @@ class UsuarioServiceTest {
     @Test
     @DisplayName("la respuesta nunca expone el hash de la contrasena")
     void noExponeElHash() {
-        Usuario carlos = usuario(ID_CARLOS, "carlos@mail.com", true, Rol.USUARIO_FINAL);
+        Usuario carlos = usuario(ID_CARLOS, "carlos@gmail.com", true, Rol.USUARIO_FINAL);
         when(usuarioRepository.findById(ID_CARLOS)).thenReturn(Optional.of(carlos));
 
         assertThat(servicio.obtener(ID_CARLOS).toString()).doesNotContain("$2a$10$hash");
@@ -104,9 +101,9 @@ class UsuarioServiceTest {
     @Test
     @DisplayName("buscar por un email inexistente devuelve recurso no encontrado")
     void emailInexistente() {
-        when(usuarioRepository.findByEmailIgnoreCase("fantasma@mail.com")).thenReturn(Optional.empty());
+        when(usuarioRepository.findByEmailIgnoreCase("fantasma@gmail.com")).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> servicio.obtenerPorEmail("fantasma@mail.com"))
+        assertThatThrownBy(() -> servicio.obtenerPorEmail("fantasma@gmail.com"))
                 .isInstanceOf(RecursoNoEncontradoException.class);
     }
 }

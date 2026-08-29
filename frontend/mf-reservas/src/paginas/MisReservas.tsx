@@ -2,12 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import type { Reserva, Sesion } from '../tipos';
 import { fechaCorta, mensajeDeError } from '../utilidades';
 
-/**
- * Historial de reservas del usuario (seccion 3.2, pantalla "Mis reservas").
- *
- * La accion de cancelar se muestra solo cuando el backend marca la reserva
- * como cancelable, es decir cuando se cumplen RN-03 y RN-04.
- */
 export default function MisReservas({ sesion, recarga }: { sesion: Sesion; recarga: number }) {
   const [reservas, setReservas] = useState<Reserva[]>([]);
   const [cargando, setCargando] = useState(true);

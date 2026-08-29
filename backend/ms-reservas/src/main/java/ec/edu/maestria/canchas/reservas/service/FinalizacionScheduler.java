@@ -5,12 +5,6 @@ import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-/**
- * RN-08: mantiene al dia el estado FINALIZADA.
- *
- * <p>Se ejecuta al arrancar y luego cada cinco minutos. Es idempotente: si no
- * hay reservas vencidas la actualizacion no afecta ninguna fila.</p>
- */
 @Component
 public class FinalizacionScheduler {
 

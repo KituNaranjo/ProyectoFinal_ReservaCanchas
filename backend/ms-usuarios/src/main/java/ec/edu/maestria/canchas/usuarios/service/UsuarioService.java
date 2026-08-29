@@ -9,9 +9,6 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Consulta y administracion del padron de usuarios (rol ADMINISTRADOR).
- */
 @Service
 public class UsuarioService {
 
@@ -40,10 +37,6 @@ public class UsuarioService {
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe el usuario " + email));
     }
 
-    /**
-     * Activa o inactiva un usuario. Un administrador no puede inactivarse a si
-     * mismo, para evitar dejar el sistema sin ningun administrador operativo.
-     */
     @Transactional
     public UsuarioResponse cambiarEstado(Long id, boolean activo, Long idSolicitante) {
         Usuario usuario = buscar(id);

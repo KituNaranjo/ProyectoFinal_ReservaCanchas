@@ -1,13 +1,3 @@
-# =====================================================================
-# Sistema de Reserva de Canchas Deportivas
-# Entorno completo de evaluacion: PostgreSQL + 4 microservicios +
-# API Gateway + 4 microfrontends (shell y remotes).
-#
-#   docker compose up -d --build      levanta todo
-#   docker compose logs -f ms-reservas  sigue el log de un servicio
-#   docker compose down -v            baja todo y borra los datos
-# =====================================================================
-
 name: reserva-canchas
 
 x-jwt: &jwt-secret
@@ -18,10 +8,6 @@ x-cors: &cors-origenes
 
 services:
 
-  # ------------------------------------------------------------------
-  # Base de datos: una instancia con tres bases independientes, una por
-  # microservicio (patron Database per Service).
-  # ------------------------------------------------------------------
   postgres:
     image: postgres:16-alpine
     container_name: canchas-postgres
@@ -34,8 +20,6 @@ services:
       - "${PUERTO_POSTGRES:-5432}:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
-      # Los scripts de E4 se ejecutan en orden alfabetico la primera vez
-      # que arranca el contenedor (volumen vacio).
       - ./db:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U canchas -d canchas_admin"]
@@ -44,9 +28,6 @@ services:
       retries: 20
     networks: [canchas-net]
 
-  # ------------------------------------------------------------------
-  # Microservicios Spring Boot
-  # ------------------------------------------------------------------
   ms-usuarios:
     build: ./backend/ms-usuarios
     container_name: canchas-ms-usuarios
@@ -101,7 +82,7 @@ services:
       DB_USER: canchas
       DB_PASSWORD: canchas
       MS_CANCHAS_URL: http://ms-canchas:8082
-      MAX_RESERVAS_ACTIVAS: "3"     # RN-06
+      MAX_RESERVAS_ACTIVAS: "3"
       DIAS_ANTICIPACION: "30"
       TZ: America/Guayaquil
     ports:
@@ -142,9 +123,6 @@ services:
       start_period: 40s
     networks: [canchas-net]
 
-  # ------------------------------------------------------------------
-  # API Gateway: punto de entrada unico de los microfrontends
-  # ------------------------------------------------------------------
   gateway:
     build: ./backend/gateway
     container_name: canchas-gateway
@@ -168,12 +146,6 @@ services:
         condition: service_started
     networks: [canchas-net]
 
-  # ------------------------------------------------------------------
-  # Microfrontends (Module Federation)
-  #
-  # Cada uno se construye y se sirve por separado, y el shell carga los
-  # remotes en tiempo de ejecucion desde su propia URL publica.
-  # ------------------------------------------------------------------
   mf-reservas:
     build:
       context: ./frontend/mf-reservas

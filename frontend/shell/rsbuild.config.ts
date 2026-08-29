@@ -39,7 +39,7 @@ export default defineConfig({
     assetPrefix: PUBLIC_URL,
   },
   html: {
-    title: 'Reserva de Canchas Deportivas',
+    title: 'Canchas Ya | Reserva de Canchas Deportivas',
     favicon: './src/recursos/favicon.svg',
   },
 });

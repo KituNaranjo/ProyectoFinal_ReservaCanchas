@@ -16,12 +16,6 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
-/**
- * Integracion sincrona HTTP/REST con ms-canchas.
- *
- * <p>Cada llamada reenvia el token JWT del usuario que origino la peticion, de
- * modo que ms-canchas aplique sus propias reglas de autorizacion.</p>
- */
 @Component
 public class CanchasClient {
 
@@ -33,7 +27,6 @@ public class CanchasClient {
         this.restClient = canchasRestClient;
     }
 
-    /** @throws RecursoNoEncontradoException si la cancha no existe en el catalogo. */
     public CanchaDto obtenerCancha(Long canchaId) {
         try {
             CanchaDto cancha = restClient.get()
@@ -55,7 +48,6 @@ public class CanchasClient {
         }
     }
 
-    /** Bloqueos de mantenimiento de la cancha en una fecha concreta. */
     public List<BloqueoDto> obtenerBloqueos(Long canchaId, LocalDate fecha) {
         try {
             BloqueoDto[] bloqueos = restClient.get()
@@ -72,7 +64,6 @@ public class CanchasClient {
         }
     }
 
-    /** Catalogo completo, usado para construir la vista general de disponibilidad. */
     public List<CanchaDto> listarCanchasActivas() {
         try {
             CanchaDto[] canchas = restClient.get()
@@ -95,11 +86,6 @@ public class CanchasClient {
                 "El servicio de canchas no esta disponible en este momento. Intente nuevamente.");
     }
 
-    /**
-     * Recupera la cabecera Authorization de la peticion HTTP en curso para
-     * reenviarla. Si no hay peticion en curso (por ejemplo desde una tarea
-     * programada) devuelve cadena vacia.
-     */
     private String tokenDeLaPeticionActual() {
         if (RequestContextHolder.getRequestAttributes() instanceof ServletRequestAttributes atributos) {
             String cabecera = atributos.getRequest().getHeader(HttpHeaders.AUTHORIZATION);

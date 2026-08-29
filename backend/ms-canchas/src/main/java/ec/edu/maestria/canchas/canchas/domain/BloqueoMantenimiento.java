@@ -53,7 +53,6 @@ public class BloqueoMantenimiento {
         }
     }
 
-    /** Indica si el bloque [inicio, fin) se solapa con este bloqueo. */
     public boolean seSolapaCon(LocalTime inicio, LocalTime fin) {
         return inicio.isBefore(horaFin) && horaInicio.isBefore(fin);
     }

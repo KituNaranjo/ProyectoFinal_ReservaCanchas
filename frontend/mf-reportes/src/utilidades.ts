@@ -16,7 +16,6 @@ export function fechaLarga(iso: string): string {
   });
 }
 
-/** Convierte 2026-09-01 en "1 sep 2026". */
 export function fechaCorta(iso: string): string {
   const [anio, mes, dia] = iso.split('-').map(Number);
   return new Date(anio, mes - 1, dia).toLocaleDateString('es-EC', {
@@ -26,7 +25,6 @@ export function fechaCorta(iso: string): string {
   });
 }
 
-/** Extrae un mensaje legible de cualquier fallo, venga o no de la API. */
 export function mensajeDeError(fallo: unknown): string {
   if (fallo instanceof ErrorApi) return fallo.message;
   if (fallo instanceof Error) return fallo.message;

@@ -105,7 +105,7 @@ Todos deben responder `{"status":"UP"}`.
 ```bash
 curl -X POST http://localhost:8080/api/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"admin@canchas.com","password":"Admin123!"}'
+  -d '{"email":"admin@canchasya.com","password":"Admin123!"}'
 ```
 
 Debe devolver un token JWT.
@@ -116,11 +116,11 @@ Debe devolver un token JWT.
 
 | Correo | Contraseña | Rol | Observación |
 |---|---|---|---|
-| `admin@canchas.com` | `Admin123!` | Administrador | Acceso a Administración y Reportes |
-| `carlos@mail.com` | `User123!` | Usuario final | Tiene 2 reservas activas de las 3 permitidas |
-| `maria@mail.com` | `User123!` | Usuario final | |
-| `jose@mail.com` | `User123!` | Usuario final | |
-| `ana@mail.com` | `User123!` | Usuario final | **Inactivo**: sirve para mostrar el bloqueo de acceso |
+| `admin@canchasya.com` | `Admin123!` | Administrador | Acceso a Administración y Reportes |
+| `carlos@gmail.com` | `User123!` | Usuario final | Tiene 2 reservas activas de las 3 permitidas |
+| `maria@hotmail.com` | `User123!` | Usuario final | |
+| `jose@outlook.com` | `User123!` | Usuario final | |
+| `ana@gmail.com` | `User123!` | Usuario final | **Inactivo**: sirve para mostrar el bloqueo de acceso |
 
 Los datos de prueba incluyen un mes completo de operación del complejo (601 reservas), con las horas pico muy demandadas y las de la mañana más libres, de modo que los reportes muestren un patrón realista.
 
@@ -351,15 +351,15 @@ Recorrido de unos 10 minutos que cubre los criterios de aceptación del alcance:
 
 | # | Acción | Qué demuestra |
 |---|---|---|
-| 1 | Entrar como `carlos@mail.com` | Autenticación con roles |
+| 1 | Entrar como `carlos@gmail.com` | Autenticación con roles |
 | 2 | Consultar disponibilidad de *Pádel 1* para mañana | Consulta de disponibilidad · **RN-01** |
 | 3 | Reservar un bloque libre | Creación de reserva |
-| 4 | Intentar reservar el mismo bloque en otra pestaña con `maria@mail.com` | **RN-02**, sin solapamiento |
+| 4 | Intentar reservar el mismo bloque en otra pestaña con `maria@hotmail.com` | **RN-02**, sin solapamiento |
 | 5 | Ir a *Mis reservas* y cancelar la reserva creada | **RN-03** y **RN-04** |
 | 6 | Volver a disponibilidad: el bloque está libre otra vez | **RN-05** |
 | 7 | Intentar una cuarta reserva activa | **RN-06**, tope configurable |
 | 8 | Mostrar en *Mis reservas* los estados Confirmada / Cancelada / Finalizada | **RN-08** |
-| 9 | Salir y entrar como `admin@canchas.com` | Cambio de rol |
+| 9 | Salir y entrar como `admin@canchasya.com` | Cambio de rol |
 | 10 | *Administración → Canchas*: crear una cancha e inactivar otra | **RN-07** |
 | 11 | *Administración → Canchas → Mantenimiento*: registrar un bloqueo | Bloqueos de mantenimiento |
 | 12 | *Administración → Reservas*: cancelar la reserva de otro usuario | **RN-03**, potestad del administrador |

@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 @Schema(description = "Credenciales de acceso")
 public record LoginRequest(
 
-        @Schema(example = "admin@canchas.com")
+        @Schema(example = "admin@canchasya.com")
         @NotBlank(message = "El email es obligatorio")
         String email,
 

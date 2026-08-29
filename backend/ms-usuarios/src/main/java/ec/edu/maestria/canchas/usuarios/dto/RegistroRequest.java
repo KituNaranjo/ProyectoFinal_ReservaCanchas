@@ -14,7 +14,7 @@ public record RegistroRequest(
         @Size(max = 120, message = "El nombre no puede superar 120 caracteres")
         String nombre,
 
-        @Schema(example = "carlos@mail.com")
+        @Schema(example = "carlos@gmail.com")
         @NotBlank(message = "El email es obligatorio")
         @Email(message = "El email no tiene un formato valido")
         @Size(max = 180, message = "El email no puede superar 180 caracteres")

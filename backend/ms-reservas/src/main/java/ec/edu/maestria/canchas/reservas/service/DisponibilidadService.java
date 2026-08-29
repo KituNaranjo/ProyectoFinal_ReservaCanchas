@@ -21,12 +21,6 @@ import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Construye la grilla de disponibilidad de una cancha en una fecha.
- *
- * <p>Combina tres fuentes: el horario de atencion (ms-canchas), los bloqueos de
- * mantenimiento (ms-canchas) y las reservas confirmadas (base local).</p>
- */
 @Service
 public class DisponibilidadService {
 
@@ -66,11 +60,6 @@ public class DisponibilidadService {
                 disponibles, bloques);
     }
 
-    /**
-     * Prioridad de estados: una cancha inactiva o un bloque ya transcurrido
-     * anulan el bloque; el mantenimiento manda sobre la disponibilidad; y una
-     * reserva confirmada lo marca como ocupado (RN-02).
-     */
     private BloqueHorarioResponse evaluar(GrillaHoraria.Bloque bloque,
                                           CanchaDto cancha,
                                           LocalDate fecha,

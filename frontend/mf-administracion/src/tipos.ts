@@ -37,8 +37,6 @@ export interface Sesion {
   cerrarSesion: () => void;
 }
 
-// ------------------------ modelos del dominio administrativo ---------------
-
 export interface Deporte {
   id: number;
   codigo: string;

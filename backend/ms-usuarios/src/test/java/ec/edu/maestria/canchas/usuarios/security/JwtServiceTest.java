@@ -8,13 +8,6 @@ import ec.edu.maestria.canchas.usuarios.domain.Usuario;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/**
- * Emision y verificacion del token.
- *
- * <p>Es la pieza de la que depende la seguridad de los cuatro
- * microservicios: si un token manipulado o firmado con otra clave se
- * aceptara, cualquiera podria suplantar a un administrador.</p>
- */
 @DisplayName("JwtService")
 class JwtServiceTest {
 
@@ -44,13 +37,13 @@ class JwtServiceTest {
     @Test
     @DisplayName("el token emitido se verifica y conserva la identidad completa")
     void ciclocompleto() {
-        Usuario admin = usuario(1L, "admin@canchas.com", "Administrador", Rol.ADMINISTRADOR);
+        Usuario admin = usuario(1L, "admin@canchasya.com", "Administrador", Rol.ADMINISTRADOR);
 
         UsuarioAutenticado verificado = servicio.verificar(servicio.generarToken(admin));
 
         assertThat(verificado).isNotNull();
         assertThat(verificado.id()).isEqualTo(1L);
-        assertThat(verificado.email()).isEqualTo("admin@canchas.com");
+        assertThat(verificado.email()).isEqualTo("admin@canchasya.com");
         assertThat(verificado.nombre()).isEqualTo("Administrador");
         assertThat(verificado.rol()).isEqualTo(Rol.ADMINISTRADOR);
         assertThat(verificado.esAdministrador()).isTrue();
@@ -59,7 +52,7 @@ class JwtServiceTest {
     @Test
     @DisplayName("el rol viaja en el token: un usuario final no queda marcado como administrador")
     void conservaElRol() {
-        Usuario carlos = usuario(2L, "carlos@mail.com", "Carlos Vera", Rol.USUARIO_FINAL);
+        Usuario carlos = usuario(2L, "carlos@gmail.com", "Carlos Vera", Rol.USUARIO_FINAL);
 
         UsuarioAutenticado verificado = servicio.verificar(servicio.generarToken(carlos));
 
@@ -72,7 +65,7 @@ class JwtServiceTest {
     void firmaConClaveDistinta() {
         JwtService impostor = new JwtService(new JwtProperties(OTRA_CLAVE, 480, "ms-usuarios"));
         String tokenAjeno = impostor.generarToken(
-                usuario(1L, "admin@canchas.com", "Administrador", Rol.ADMINISTRADOR));
+                usuario(1L, "admin@canchasya.com", "Administrador", Rol.ADMINISTRADOR));
 
         assertThat(servicio.verificar(tokenAjeno)).isNull();
     }
@@ -81,8 +74,7 @@ class JwtServiceTest {
     @DisplayName("un token manipulado se rechaza")
     void tokenManipulado() {
         String token = servicio.generarToken(
-                usuario(2L, "carlos@mail.com", "Carlos Vera", Rol.USUARIO_FINAL));
-        // Se altera el ultimo caracter de la firma.
+                usuario(2L, "carlos@gmail.com", "Carlos Vera", Rol.USUARIO_FINAL));
         String manipulado = token.substring(0, token.length() - 1)
                 + (token.endsWith("A") ? "B" : "A");
 
@@ -92,10 +84,9 @@ class JwtServiceTest {
     @Test
     @DisplayName("un token ya vencido se rechaza")
     void tokenVencido() {
-        // Vigencia negativa: el token nace expirado.
         JwtService vencido = new JwtService(new JwtProperties(CLAVE, -1, "ms-usuarios"));
         String token = vencido.generarToken(
-                usuario(2L, "carlos@mail.com", "Carlos Vera", Rol.USUARIO_FINAL));
+                usuario(2L, "carlos@gmail.com", "Carlos Vera", Rol.USUARIO_FINAL));
 
         assertThat(servicio.verificar(token)).isNull();
     }

@@ -9,7 +9,6 @@ interface Props {
   alReservar: () => void;
 }
 
-/** Ventana de anticipacion que aplica el backend (app.reservas.dias-anticipacion-maxima). */
 const DIAS_ANTICIPACION = 30;
 
 function sumarDias(dias: number): string {
@@ -20,17 +19,6 @@ function sumarDias(dias: number): string {
   return `${fecha.getFullYear()}-${mes}-${dia}`;
 }
 
-/**
- * Consulta de disponibilidad (seccion 3.3.1) y creacion de reserva (3.3.2).
- *
- * <p>El recorrido va de lo general a lo concreto: se acota la busqueda por
- * deporte y fecha, se elige una cancha entre las que quedan, y por ultimo se
- * toma un bloque horario. Elegir el bloque no reserva de inmediato: aparece
- * una barra que pide confirmacion explicita.</p>
- *
- * <p>El estado de cada bloque lo calcula el backend; el frontend solo lo
- * pinta, de modo que las reglas de negocio no quedan duplicadas.</p>
- */
 export default function Disponibilidad({ sesion, puedeReservar, alReservar }: Props) {
   const [canchas, setCanchas] = useState<Cancha[]>([]);
   const [deporte, setDeporte] = useState<string>('TODOS');
@@ -43,7 +31,6 @@ export default function Disponibilidad({ sesion, puedeReservar, alReservar }: Pr
   const [elegido, setElegido] = useState<BloqueHorario | null>(null);
   const [reservando, setReservando] = useState(false);
 
-  // ------------------------------------------------------------- catalogo
   useEffect(() => {
     let vigente = true;
     sesion.api
@@ -70,8 +57,6 @@ export default function Disponibilidad({ sesion, puedeReservar, alReservar }: Pr
     [canchas, deporte],
   );
 
-  // Si el filtro deja fuera la cancha elegida, se pasa a la primera del grupo
-  // para no dejar la grilla apuntando a algo que ya no se muestra.
   useEffect(() => {
     if (canchasFiltradas.length === 0) {
       setCanchaId(null);
@@ -80,7 +65,6 @@ export default function Disponibilidad({ sesion, puedeReservar, alReservar }: Pr
     }
   }, [canchasFiltradas, canchaId]);
 
-  // -------------------------------------------------------- disponibilidad
   const consultar = useCallback(async () => {
     if (!canchaId) {
       setGrilla(null);
@@ -109,7 +93,6 @@ export default function Disponibilidad({ sesion, puedeReservar, alReservar }: Pr
     setExito(null);
   }, [canchaId, fecha]);
 
-  // ---------------------------------------------------------------- reservar
   async function confirmar() {
     if (!canchaId || !grilla || !elegido) return;
     setReservando(true);
@@ -135,7 +118,6 @@ export default function Disponibilidad({ sesion, puedeReservar, alReservar }: Pr
 
   return (
     <div className="pila">
-      {/* --------------------------------- hero --------------------------------- */}
       <section className="hero">
         <div className="hero-contenido">
           <span className="hero-rotulo">Padel · Tenis · Basquet</span>
@@ -199,7 +181,6 @@ export default function Disponibilidad({ sesion, puedeReservar, alReservar }: Pr
         </div>
       )}
 
-      {/* ------------------------------- canchas ------------------------------- */}
       <section>
         <div className="titulo-seccion">
           <h2>Canchas del complejo</h2>
@@ -255,7 +236,6 @@ export default function Disponibilidad({ sesion, puedeReservar, alReservar }: Pr
         )}
       </section>
 
-      {/* ----------------------------- disponibilidad ---------------------------- */}
       <section>
         <div className="titulo-seccion">
           <h2>Disponibilidad</h2>
@@ -346,13 +326,6 @@ export default function Disponibilidad({ sesion, puedeReservar, alReservar }: Pr
   );
 }
 
-/**
- * Un bloque horario de la rejilla.
- *
- * <p>Los bloques no reservables no se ocultan: verlos con su motivo explica
- * por que el dia esta como esta, que es justamente lo que el usuario quiere
- * saber al consultar la disponibilidad.</p>
- */
 function ChipHora({
   bloque,
   reservable,

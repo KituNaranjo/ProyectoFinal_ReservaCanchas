@@ -17,9 +17,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * Gestion del padron de usuarios. Reservado al rol ADMINISTRADOR.
- */
 @RestController
 @RequestMapping("/api/usuarios")
 @Tag(name = "Usuarios", description = "Administracion de usuarios (solo ADMINISTRADOR)")

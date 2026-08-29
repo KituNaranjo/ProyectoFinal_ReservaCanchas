@@ -11,7 +11,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-/** Verificacion de tokens JWT emitidos por ms-usuarios. */
 @Service
 public class JwtService {
 
@@ -23,7 +22,6 @@ public class JwtService {
         this.clave = Keys.hmacShaKeyFor(secreto.getBytes(StandardCharsets.UTF_8));
     }
 
-    /** @return la identidad del token, o {@code null} si la firma o la vigencia no son validas. */
     public UsuarioAutenticado verificar(String token) {
         try {
             Claims claims = Jwts.parser()

@@ -16,12 +16,6 @@ import java.util.Map;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Agregados de reservas que consume ms-reportes.
- *
- * <p>La agregacion se resuelve en el microservicio dueno de los datos y se
- * publica ya calculada: ms-reportes nunca lee reservas_db directamente.</p>
- */
 @Service
 public class ResumenService {
 
@@ -77,7 +71,6 @@ public class ResumenService {
                 resumenCanchas, resumenDias);
     }
 
-    /** Acumulador mutable interno; se convierte a un record inmutable al final. */
     private static final class Acumulador {
         private final Long canchaId;
         private final String canchaNombre;

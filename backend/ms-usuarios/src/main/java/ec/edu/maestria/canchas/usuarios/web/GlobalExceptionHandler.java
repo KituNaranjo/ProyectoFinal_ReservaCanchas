@@ -16,9 +16,6 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
-/**
- * Traduce las excepciones del dominio a respuestas HTTP con formato {@link ApiError}.
- */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -57,7 +54,6 @@ public class GlobalExceptionHandler {
                 "Su rol no tiene permiso para ejecutar esta operacion", req.getRequestURI()));
     }
 
-    /** Ruta inexistente: debe ser 404, no un 500 generico. */
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<ApiError> rutaInexistente(NoResourceFoundException ex, HttpServletRequest req) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ApiError.de(404, "Ruta no encontrada",

@@ -6,18 +6,10 @@ import './estilos.css';
 
 type Vista = 'reservar' | 'mias';
 
-/**
- * Punto de entrada del microfrontend, expuesto via Module Federation.
- *
- * Recibe la sesion desde el host: el remote nunca gestiona el token ni conoce
- * la URL del gateway, solo consume el cliente HTTP que se le entrega.
- */
 export default function App({ sesion }: { sesion: Sesion }) {
   const [vista, setVista] = useState<Vista>('reservar');
   const [recarga, setRecarga] = useState(0);
 
-  // El usuario final es quien reserva; el administrador entra en modo consulta
-  // porque la matriz de permisos no le permite crear reservas.
   const puedeReservar = !sesion.esAdministrador;
 
   return (

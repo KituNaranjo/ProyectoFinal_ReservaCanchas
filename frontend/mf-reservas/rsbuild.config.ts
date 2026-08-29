@@ -2,12 +2,6 @@ import { defineConfig } from '@rsbuild/core';
 import { pluginReact } from '@rsbuild/plugin-react';
 import { pluginModuleFederation } from '@module-federation/rsbuild-plugin';
 
-/**
- * Configuracion de un REMOTE de Module Federation.
- *
- * Expone unicamente ./App. El resto de componentes son detalle interno del
- * microfrontend y pueden cambiar sin afectar al shell.
- */
 const PUBLIC_URL = process.env.PUBLIC_URL || 'http://localhost:3001';
 const API_URL = process.env.API_URL || 'http://localhost:8080';
 
@@ -42,5 +36,6 @@ export default defineConfig({
   },
   html: {
     title: 'mf-reservas (modo autonomo)',
+    favicon: './src/recursos/favicon.svg',
   },
 });

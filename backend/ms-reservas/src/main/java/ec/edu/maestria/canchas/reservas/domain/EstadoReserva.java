@@ -8,13 +8,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-/**
- * Catalogo de estados de una reserva (RN-08).
- *
- * <p>Los identificadores son fijos porque forman parte del contrato del
- * esquema: el indice parcial {@code ux_reserva_bloque_confirmado} filtra por
- * {@code estado_id = 1}.</p>
- */
 @Entity
 @Table(name = "estado_reserva")
 @Getter

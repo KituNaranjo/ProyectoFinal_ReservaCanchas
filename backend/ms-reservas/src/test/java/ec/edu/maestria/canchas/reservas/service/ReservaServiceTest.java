@@ -38,14 +38,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
 
-/**
- * Reglas de negocio del ciclo de vida de una reserva.
- *
- * <p>Se prueba el servicio con dobles de sus colaboradores: el objetivo es
- * verificar las decisiones de negocio, no la persistencia ni la integracion
- * HTTP, que ya cubren el indice de la base y las pruebas de extremo a
- * extremo.</p>
- */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("ReservaService (RN-01 a RN-08)")
 class ReservaServiceTest {
@@ -60,13 +52,12 @@ class ReservaServiceTest {
     private ReservaService servicio;
 
     private final UsuarioAutenticado carlos =
-            new UsuarioAutenticado(ID_CARLOS, "carlos@mail.com", "Carlos Vera", "USUARIO_FINAL");
+            new UsuarioAutenticado(ID_CARLOS, "carlos@gmail.com", "Carlos Vera", "USUARIO_FINAL");
     private final UsuarioAutenticado maria =
-            new UsuarioAutenticado(ID_MARIA, "maria@mail.com", "Maria Suarez", "USUARIO_FINAL");
+            new UsuarioAutenticado(ID_MARIA, "maria@hotmail.com", "Maria Suarez", "USUARIO_FINAL");
     private final UsuarioAutenticado administrador =
-            new UsuarioAutenticado(1L, "admin@canchas.com", "Administrador", "ADMINISTRADOR");
+            new UsuarioAutenticado(1L, "admin@canchasya.com", "Administrador", "ADMINISTRADOR");
 
-    /** Cancha activa de 07:00 a 22:00 con bloques de una hora. */
     private static final CanchaDto PADEL_1 = new CanchaDto(
             1L, "Padel 1 - Cristal", "PADEL", "Padel",
             LocalTime.of(7, 0), LocalTime.of(22, 0), 60, "Bloque A", true);
@@ -86,7 +77,6 @@ class ReservaServiceTest {
     private static final EstadoReserva FINALIZADA =
             estado(EstadoReserva.ID_FINALIZADA, EstadoReserva.FINALIZADA);
 
-    /** Manana a las 19:00: siempre en el futuro, sin importar cuando se ejecute la prueba. */
     private static LocalDate manana() {
         return LocalDate.now().plusDays(1);
     }
@@ -117,7 +107,6 @@ class ReservaServiceTest {
                 new ReservasProperties(3, 30));
     }
 
-    /** Escenario habitual: cancha disponible, sin mantenimiento y usuario por debajo del tope. */
     private void escenarioFavorable() {
         lenient().when(canchasClient.obtenerCancha(1L)).thenReturn(PADEL_1);
         lenient().when(canchasClient.obtenerBloqueos(eq(1L), any())).thenReturn(List.of());
@@ -130,7 +119,6 @@ class ReservaServiceTest {
                 .thenReturn(Optional.of(CANCELADA));
     }
 
-    // =====================================================================
     @Nested
     @DisplayName("crear una reserva")
     class Crear {
@@ -158,7 +146,7 @@ class ReservaServiceTest {
 
             assertThat(respuesta.canchaNombre()).isEqualTo("Padel 1 - Cristal");
             assertThat(respuesta.deporteCodigo()).isEqualTo("PADEL");
-            assertThat(respuesta.usuarioEmail()).isEqualTo("carlos@mail.com");
+            assertThat(respuesta.usuarioEmail()).isEqualTo("carlos@gmail.com");
         }
 
         @Test
@@ -188,7 +176,7 @@ class ReservaServiceTest {
             escenarioFavorable();
             when(reservaRepository.findByCanchaIdAndFechaAndEstado_IdOrderByHoraInicioAsc(
                     eq(1L), any(), eq(EstadoReserva.ID_CONFIRMADA)))
-                    .thenReturn(List.of(reservaDe(ID_MARIA, "maria@mail.com", manana(), "19:00", CONFIRMADA)));
+                    .thenReturn(List.of(reservaDe(ID_MARIA, "maria@hotmail.com", manana(), "19:00", CONFIRMADA)));
 
             assertThatThrownBy(() -> servicio.crear(solicitud(manana(), "19:00"), carlos))
                     .isInstanceOf(ReglaNegocioException.class)
@@ -199,9 +187,6 @@ class ReservaServiceTest {
         @Test
         @DisplayName("RN-02: una violacion del indice unico se traduce a regla de negocio, no a error 500")
         void carreraEntreDosSolicitudes() {
-            // Dos peticiones simultaneas pueden pasar la comprobacion previa;
-            // la garantia real la da el indice unico parcial de PostgreSQL y
-            // el servicio debe convertir esa excepcion en un mensaje util.
             escenarioFavorable();
             when(reservaRepository.saveAndFlush(any(Reserva.class)))
                     .thenThrow(new DataIntegrityViolationException("ux_reserva_bloque_confirmado"));
@@ -302,7 +287,6 @@ class ReservaServiceTest {
         }
     }
 
-    // =====================================================================
     @Nested
     @DisplayName("cancelar una reserva")
     class Cancelar {
@@ -311,13 +295,13 @@ class ReservaServiceTest {
         @DisplayName("RN-03: el dueno cancela y la reserva pasa a CANCELADA")
         void elDuenoCancela() {
             escenarioFavorable();
-            Reserva reserva = reservaDe(ID_CARLOS, "carlos@mail.com", manana(), "19:00", CONFIRMADA);
+            Reserva reserva = reservaDe(ID_CARLOS, "carlos@gmail.com", manana(), "19:00", CONFIRMADA);
             when(reservaRepository.findById(100L)).thenReturn(Optional.of(reserva));
 
             ReservaResponse respuesta = servicio.cancelar(100L, new CancelarReservaRequest(null), carlos);
 
             assertThat(respuesta.estado()).isEqualTo(EstadoReserva.CANCELADA);
-            assertThat(respuesta.canceladaPor()).isEqualTo("carlos@mail.com");
+            assertThat(respuesta.canceladaPor()).isEqualTo("carlos@gmail.com");
             assertThat(respuesta.motivoCancelacion()).isEqualTo("Cancelada por el usuario");
             assertThat(respuesta.cancelable()).isFalse();
             assertThat(reserva.getFechaCancelacion()).isNotNull();
@@ -326,7 +310,7 @@ class ReservaServiceTest {
         @Test
         @DisplayName("RN-03: un usuario final no puede cancelar la reserva de otro")
         void otroUsuarioNoPuede() {
-            Reserva reserva = reservaDe(ID_CARLOS, "carlos@mail.com", manana(), "19:00", CONFIRMADA);
+            Reserva reserva = reservaDe(ID_CARLOS, "carlos@gmail.com", manana(), "19:00", CONFIRMADA);
             when(reservaRepository.findById(100L)).thenReturn(Optional.of(reserva));
 
             assertThatThrownBy(() -> servicio.cancelar(100L, null, maria))
@@ -339,21 +323,21 @@ class ReservaServiceTest {
         @DisplayName("RN-03: el administrador cancela cualquier reserva y queda registrado quien lo hizo")
         void elAdministradorCancela() {
             escenarioFavorable();
-            Reserva reserva = reservaDe(ID_CARLOS, "carlos@mail.com", manana(), "19:00", CONFIRMADA);
+            Reserva reserva = reservaDe(ID_CARLOS, "carlos@gmail.com", manana(), "19:00", CONFIRMADA);
             when(reservaRepository.findById(100L)).thenReturn(Optional.of(reserva));
 
             ReservaResponse respuesta = servicio.cancelar(
                     100L, new CancelarReservaRequest("Mantenimiento imprevisto"), administrador);
 
             assertThat(respuesta.estado()).isEqualTo(EstadoReserva.CANCELADA);
-            assertThat(respuesta.canceladaPor()).isEqualTo("admin@canchas.com");
+            assertThat(respuesta.canceladaPor()).isEqualTo("admin@canchasya.com");
             assertThat(respuesta.motivoCancelacion()).isEqualTo("Mantenimiento imprevisto");
         }
 
         @Test
         @DisplayName("RN-04: no se cancela una reserva cuyo horario ya comenzo")
         void reservaYaIniciada() {
-            Reserva reserva = reservaDe(ID_CARLOS, "carlos@mail.com",
+            Reserva reserva = reservaDe(ID_CARLOS, "carlos@gmail.com",
                     LocalDate.now().minusDays(1), "19:00", CONFIRMADA);
             when(reservaRepository.findById(100L)).thenReturn(Optional.of(reserva));
 
@@ -365,7 +349,7 @@ class ReservaServiceTest {
         @Test
         @DisplayName("una reserva ya cancelada no se cancela dos veces")
         void doblecancelacion() {
-            Reserva reserva = reservaDe(ID_CARLOS, "carlos@mail.com", manana(), "19:00", CANCELADA);
+            Reserva reserva = reservaDe(ID_CARLOS, "carlos@gmail.com", manana(), "19:00", CANCELADA);
             when(reservaRepository.findById(100L)).thenReturn(Optional.of(reserva));
 
             assertThatThrownBy(() -> servicio.cancelar(100L, null, carlos))
@@ -383,7 +367,6 @@ class ReservaServiceTest {
         }
     }
 
-    // =====================================================================
     @Nested
     @DisplayName("consultas")
     class Consultas {
@@ -393,10 +376,10 @@ class ReservaServiceTest {
         void marcaLoQueEsCancelable() {
             when(reservaRepository.findByUsuarioIdOrderByFechaDescHoraInicioDesc(ID_CARLOS))
                     .thenReturn(List.of(
-                            reservaDe(ID_CARLOS, "carlos@mail.com", manana(), "19:00", CONFIRMADA),
-                            reservaDe(ID_CARLOS, "carlos@mail.com", LocalDate.now().minusDays(2),
+                            reservaDe(ID_CARLOS, "carlos@gmail.com", manana(), "19:00", CONFIRMADA),
+                            reservaDe(ID_CARLOS, "carlos@gmail.com", LocalDate.now().minusDays(2),
                                     "19:00", FINALIZADA),
-                            reservaDe(ID_CARLOS, "carlos@mail.com", manana(), "20:00", CANCELADA)));
+                            reservaDe(ID_CARLOS, "carlos@gmail.com", manana(), "20:00", CANCELADA)));
 
             List<ReservaResponse> reservas = servicio.misReservas(carlos);
 
@@ -408,7 +391,7 @@ class ReservaServiceTest {
         @DisplayName("un usuario final no puede consultar la reserva de otro")
         void consultaAjena() {
             when(reservaRepository.findById(100L)).thenReturn(
-                    Optional.of(reservaDe(ID_MARIA, "maria@mail.com", manana(), "19:00", CONFIRMADA)));
+                    Optional.of(reservaDe(ID_MARIA, "maria@hotmail.com", manana(), "19:00", CONFIRMADA)));
 
             assertThatThrownBy(() -> servicio.obtener(100L, carlos))
                     .isInstanceOf(OperacionNoPermitidaException.class);
@@ -418,18 +401,18 @@ class ReservaServiceTest {
         @DisplayName("el administrador si puede consultar cualquier reserva")
         void consultaDelAdministrador() {
             when(reservaRepository.findById(100L)).thenReturn(
-                    Optional.of(reservaDe(ID_MARIA, "maria@mail.com", manana(), "19:00", CONFIRMADA)));
+                    Optional.of(reservaDe(ID_MARIA, "maria@hotmail.com", manana(), "19:00", CONFIRMADA)));
 
-            assertThat(servicio.obtener(100L, administrador).usuarioEmail()).isEqualTo("maria@mail.com");
+            assertThat(servicio.obtener(100L, administrador).usuarioEmail()).isEqualTo("maria@hotmail.com");
         }
 
         @Test
         @DisplayName("el listado global filtra por cancha y por estado")
         void filtraElListadoGlobal() {
-            Reserva enPadel1 = reservaDe(ID_CARLOS, "carlos@mail.com", manana(), "19:00", CONFIRMADA);
-            Reserva enOtraCancha = reservaDe(ID_MARIA, "maria@mail.com", manana(), "19:00", CONFIRMADA);
+            Reserva enPadel1 = reservaDe(ID_CARLOS, "carlos@gmail.com", manana(), "19:00", CONFIRMADA);
+            Reserva enOtraCancha = reservaDe(ID_MARIA, "maria@hotmail.com", manana(), "19:00", CONFIRMADA);
             enOtraCancha.setCanchaId(2L);
-            Reserva cancelada = reservaDe(ID_CARLOS, "carlos@mail.com", manana(), "20:00", CANCELADA);
+            Reserva cancelada = reservaDe(ID_CARLOS, "carlos@gmail.com", manana(), "20:00", CANCELADA);
 
             when(reservaRepository.findByFechaBetweenOrderByFechaDescHoraInicioDesc(any(), any()))
                     .thenReturn(List.of(enPadel1, enOtraCancha, cancelada));
@@ -441,7 +424,6 @@ class ReservaServiceTest {
         }
     }
 
-    // =====================================================================
     @Nested
     @DisplayName("RN-08: finalizacion automatica")
     class Finalizacion {
@@ -464,7 +446,6 @@ class ReservaServiceTest {
         }
     }
 
-    // =====================================================================
     @Test
     @DisplayName("si falta el catalogo de estados, el fallo es explicito y no un NullPointerException")
     void catalogoDeEstadosVacio() {

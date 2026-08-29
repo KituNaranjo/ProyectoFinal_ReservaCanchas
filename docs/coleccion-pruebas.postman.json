@@ -52,7 +52,7 @@
             "description": "Devuelve el JWT del administrador y lo guarda en {{token}}.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"admin@canchas.com\",\n  \"password\": \"Admin123!\"\n}"
+              "raw": "{\n  \"email\": \"admin@canchasya.com\",\n  \"password\": \"Admin123!\"\n}"
             }
           },
           "response": [],
@@ -94,7 +94,7 @@
             "description": "Devuelve el JWT de un usuario final y lo guarda en {{token}}.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"carlos@mail.com\",\n  \"password\": \"User123!\"\n}"
+              "raw": "{\n  \"email\": \"carlos@gmail.com\",\n  \"password\": \"User123!\"\n}"
             }
           },
           "response": [],
@@ -136,7 +136,7 @@
             "description": "Crea una cuenta con rol USUARIO_FINAL. Cambie el email en cada ejecucion.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Usuario de Prueba\",\n  \"email\": \"prueba@mail.com\",\n  \"password\": \"Prueba123!\",\n  \"telefono\": \"0999123456\"\n}"
+              "raw": "{\n  \"nombre\": \"Usuario de Prueba\",\n  \"email\": \"prueba@hotmail.com\",\n  \"password\": \"Prueba123!\",\n  \"telefono\": \"0999123456\"\n}"
             }
           },
           "response": []
@@ -201,7 +201,7 @@
             "description": "El mensaje no distingue entre email inexistente y contrasena incorrecta.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"carlos@mail.com\",\n  \"password\": \"incorrecta\"\n}"
+              "raw": "{\n  \"email\": \"carlos@gmail.com\",\n  \"password\": \"incorrecta\"\n}"
             }
           },
           "response": [],
@@ -241,7 +241,7 @@
             "description": "La cuenta de Ana esta inactiva y no puede autenticarse.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"ana@mail.com\",\n  \"password\": \"User123!\"\n}"
+              "raw": "{\n  \"email\": \"ana@gmail.com\",\n  \"password\": \"User123!\"\n}"
             }
           },
           "response": [],

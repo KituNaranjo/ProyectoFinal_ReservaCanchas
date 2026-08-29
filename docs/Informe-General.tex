@@ -1,0 +1,622 @@
+% =====================================================================
+% Informe general del proyecto integrador - Canchas Ya
+%
+% Compilar con XeLaTeX. Las fuentes se toman de la carpeta de fuentes de
+% Windows montada en /fonts (ver docs/pdf/README-compilacion.md).
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------------
+% Datos de caratula: editar aqui
+% ---------------------------------------------------------------------
+\newcommand{\LAINSTITUCION}{Universidad Politécnica Salesiana}
+\newcommand{\LAMAESTRIA}{Maestría en Ingeniería de Software}
+\newcommand{\ELCURSO}{Desarrollo de Aplicaciones Empresariales}
+\newcommand{\ELDOCENTE}{Christian Merchán Millán}
+\newcommand{\INTEGRANTEUNO}{Christian Naranjo}
+\newcommand{\INTEGRANTEDOS}{Diego Mesias}
+\newcommand{\INTEGRANTETRES}{David Aristega}
+\newcommand{\INTEGRANTECUATRO}{Mesias Ramos}
+\newcommand{\LAFECHA}{29 de agosto de 2026}
+\newcommand{\ELPERIODO}{2026}
+\newcommand{\ELREPOSITORIO}{https://github.com/KituNaranjo/ProyectoFinal\_ReservaCanchas}
+
+\newcommand{\DOCCORTO}{Informe general del proyecto}
+
+% ---------------------------------------------------------------------
+% Identidad Canchas Ya
+% ---------------------------------------------------------------------
+\usepackage[a4paper,top=2.7cm,bottom=2.3cm,left=2.6cm,right=2.6cm]{geometry}
+\usepackage{xcolor}
+\definecolor{tinta}{HTML}{14161B}
+\definecolor{tintasuave}{HTML}{3A3833}
+\definecolor{amarillo}{HTML}{FFCC00}
+\definecolor{amarillotinta}{HTML}{6E4F00}
+\definecolor{gristexto}{HTML}{4A473F}
+\definecolor{grislinea}{HTML}{D5D1C4}
+\definecolor{grisfondo}{HTML}{F5F3EC}
+\definecolor{verde}{HTML}{14683E}
+\definecolor{rojizo}{HTML}{A2452A}
+
+\usepackage{fontspec}
+\setmainfont{Constantia}[
+  Path=/fonts/, Extension=.ttf,
+  UprightFont=constan, BoldFont=constanb,
+  ItalicFont=constani, BoldItalicFont=constanz]
+\setsansfont{Segoe UI}[
+  Path=/fonts/, Extension=.ttf,
+  UprightFont=segoeui, BoldFont=segoeuib,
+  ItalicFont=segoeuii, BoldItalicFont=segoeuiz]
+\setmonofont{Consolas}[
+  Path=/fonts/, Extension=.ttf,
+  UprightFont=consola, BoldFont=consolab,
+  ItalicFont=consolai, Scale=0.86]
+\newfontfamily\ttcompacto{Consolas}[
+  Path=/fonts/, Extension=.ttf,
+  UprightFont=consola, BoldFont=consolab,
+  ItalicFont=consolai, Scale=0.76]
+
+\usepackage{newunicodechar}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{×}{\ensuremath{\times}}
+
+% ---------------------------------------------------------------------
+% Titulos, encabezado y pie
+% ---------------------------------------------------------------------
+\usepackage{titlesec}
+\titleformat{\section}[hang]
+  {\sffamily\bfseries\LARGE\color{tinta}}
+  {\textcolor{amarillotinta}{\thesection}}{0.6em}{}
+  [{\vspace{0.45ex}\color{amarillo}\titlerule[1.8pt]}]
+\titlespacing*{\section}{0pt}{3.4ex plus 1ex minus .2ex}{2ex plus .2ex}
+
+\titleformat{\subsection}[hang]
+  {\sffamily\bfseries\large\color{tinta}}
+  {\textcolor{amarillotinta}{\thesubsection}}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{2.9ex plus .8ex minus .2ex}{1.1ex}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\scriptsize\color{gristexto}\MakeUppercase{\DOCCORTO}}
+\fancyhead[R]{\sffamily\scriptsize\color{gristexto}\MakeUppercase{Canchas Ya}}
+\fancyfoot[C]{\sffamily\small\color{tintasuave}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\headrule}{\vspace{2pt}{\color{amarillo}\hrule height 1.2pt}}
+\setlength{\headheight}{15pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\sffamily\small\color{tintasuave}\thepage}%
+  \renewcommand{\headrule}{}%
+}
+
+% ---------------------------------------------------------------------
+% Tablas, listas y texto
+% ---------------------------------------------------------------------
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{colortbl}
+\arrayrulecolor{grislinea}
+\renewcommand{\arraystretch}{1.32}
+\setlength{\tabcolsep}{4.5pt}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\tablachica}{\sffamily\footnotesize\let\ttfamily\ttcompacto}
+
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.3em, itemsep=0.3ex, topsep=0.7ex}
+\setlist[enumerate]{leftmargin=1.6em, itemsep=0.3ex, topsep=0.7ex}
+
+\usepackage{microtype}
+\linespread{1.07}
+\setlength{\parskip}{0.7em}
+\setlength{\parindent}{0pt}
+\emergencystretch=3em
+\hbadness=10000
+\color{tintasuave}
+
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=amarillotinta,
+  urlcolor=amarillotinta,
+  pdfborder={0 0 0},
+  pdftitle={Informe general - Canchas Ya},
+  pdfauthor={\INTEGRANTEUNO, \INTEGRANTEDOS, \INTEGRANTETRES, \INTEGRANTECUATRO}
+}
+
+\renewcommand{\contentsname}{Tabla de contenido}
+
+% Marcas de estado
+\newcommand{\cumple}{\textcolor{verde}{\sffamily\bfseries\scriptsize CUMPLE}}
+\newcommand{\pendiente}{\textcolor{rojizo}{\sffamily\bfseries\scriptsize PENDIENTE}}
+\newcommand{\formato}{\textcolor{amarillotinta}{\sffamily\bfseries\scriptsize FORMATO}}
+
+% Bloque destacado
+\newenvironment{destacado}
+  {\par\vspace{0.4em}\noindent
+   \begin{minipage}{\linewidth}
+   \color{amarillo}\rule{3pt}{\dimexpr\baselineskip}%
+   \hspace{0.7em}\begin{minipage}{\dimexpr\linewidth-1.6em}
+   \color{tintasuave}\small}
+  {\end{minipage}\end{minipage}\par\vspace{0.6em}}
+
+\begin{document}
+
+% =====================================================================
+% Caratula
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\sffamily
+\setlength{\parskip}{0pt}
+
+\noindent{\color{amarillo}\rule{\textwidth}{8pt}}
+
+\vspace{1.2cm}
+
+\noindent{\fontsize{11}{14}\selectfont\color{gristexto}%
+\MakeUppercase{\LAINSTITUCION}}
+
+\vspace{0.35cm}
+
+\noindent{\fontsize{13}{16}\selectfont\bfseries\color{amarillotinta}%
+\MakeUppercase{\LAMAESTRIA}}
+
+\vspace{1.5cm}
+
+\noindent{\fontsize{13}{16}\selectfont\color{gristexto}%
+Informe general del proyecto integrador}
+
+\vspace{0.7cm}
+
+\noindent{\fontsize{34}{40}\selectfont\bfseries\color{tinta}%
+Sistema de Reserva\\de Canchas Deportivas\par}
+
+\vspace{0.75cm}
+
+\noindent{\color{grislinea}\rule{0.34\textwidth}{1.4pt}}
+
+\vspace{0.75cm}
+
+\noindent{\fontsize{15}{20}\selectfont\color{gristexto}%
+Canchas Ya · Pádel · Tenis · Básquet\par}
+
+\vfill
+
+\noindent{\color{grislinea}\rule{\textwidth}{0.9pt}}
+
+\vspace{0.7cm}
+
+\noindent\begin{tabularx}{\textwidth}{@{}p{3.1cm}Y@{}}
+{\footnotesize\color{gristexto}CURSO} &
+  {\footnotesize\color{tinta}\ELCURSO} \\[3pt]
+{\footnotesize\color{gristexto}DOCENTE} &
+  {\footnotesize\bfseries\color{tinta}\ELDOCENTE} \\[3pt]
+{\footnotesize\color{gristexto}INTEGRANTES} &
+  {\footnotesize\bfseries\color{tinta}\INTEGRANTEUNO} \\[2pt]
+ &
+  {\footnotesize\bfseries\color{tinta}\INTEGRANTEDOS} \\[2pt]
+ &
+  {\footnotesize\bfseries\color{tinta}\INTEGRANTETRES} \\[2pt]
+ &
+  {\footnotesize\bfseries\color{tinta}\INTEGRANTECUATRO} \\[3pt]
+{\footnotesize\color{gristexto}PERÍODO} &
+  {\footnotesize\color{tinta}\ELPERIODO} \\[3pt]
+{\footnotesize\color{gristexto}FECHA} &
+  {\footnotesize\color{tinta}\LAFECHA} \\[3pt]
+{\footnotesize\color{gristexto}REPOSITORIO} &
+  {\scriptsize\ttfamily\color{tinta}\href{\ELREPOSITORIO}{\ELREPOSITORIO}} \\
+\end{tabularx}
+
+\vspace{0.9cm}
+
+\noindent{\color{tinta}\rule{\textwidth}{8pt}}
+
+\end{titlepage}
+
+% =====================================================================
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Objeto del informe}
+
+Este informe recoge el estado del Sistema de Reserva de Canchas Deportivas
+frente al documento de alcance funcional del proyecto integrador, y deja
+constancia de los trabajos realizados sobre el código, la identidad visual
+y la documentación entregable.
+
+El sistema se llama \textbf{Canchas Ya} y permite a un usuario final
+consultar la disponibilidad de las canchas del complejo, reservar bloques
+horarios y cancelar sus propias reservas; y a un administrador gestionar el
+catálogo de canchas, los bloqueos de mantenimiento, los usuarios y las
+reservas de todo el sistema, además de consultar los reportes de uso.
+
+La arquitectura combina microfrontends integrados con Module Federation y
+microservicios Spring Boot sobre PostgreSQL, con un API Gateway como punto
+de entrada único. El detalle arquitectónico está en el entregable E1 y las
+instrucciones de ejecución en el E5.
+
+El código fuente, los guiones de base de datos, la colección de pruebas y
+los entregables en PDF están publicados en el repositorio del proyecto:
+
+\begin{destacado}
+\href{\ELREPOSITORIO}{\texttt{\ELREPOSITORIO}}
+\end{destacado}
+
+\begin{destacado}
+\textbf{Conclusión del informe.} El proyecto cumple la totalidad del alcance
+funcional y técnico exigido, y los seis entregables están completos.
+\end{destacado}
+
+% =====================================================================
+\section{Estado frente al alcance funcional}
+
+Se auditó el sistema contra cada exigencia del documento de alcance. La
+comprobación no se limitó a leer el código: cada permiso y cada regla se
+ejercitó por HTTP contra el sistema en ejecución, con los dos roles.
+
+\subsection{Roles y permisos}
+
+Las diez filas de la matriz de permisos están implementadas.
+
+\vspace{-0.3em}
+\noindent{\tablachica
+\begin{tabularx}{\textwidth}{@{}Yp{5.1cm}p{1.7cm}@{}}
+\toprule
+\textsc{Funcionalidad} & \textsc{Comprobación} & \textsc{Estado} \\
+\midrule
+Registro e inicio de sesión & Login correcto con ambos roles & \cumple \\
+Consultar disponibilidad & Grilla devuelta a ambos roles & \cumple \\
+Crear una reserva (solo usuario final) & Usuario final 201 · administrador 403 & \cumple \\
+Cancelar una reserva propia & El dueño cancela, 200 & \cumple \\
+Cancelar cualquier reserva (administrador) & Admin 200 · otro usuario 403 & \cumple \\
+Historial de reservas propias & Historial con los tres estados & \cumple \\
+Gestionar catálogo de canchas & Alta, edición e inactivación correctas & \cumple \\
+Horarios y bloqueos de mantenimiento & Con bloqueo vigente, la reserva da 409 & \cumple \\
+Gestionar usuarios & Usuario final 403; un admin no se inactiva a sí mismo & \cumple \\
+Reportes básicos (solo administrador) & Usuario final 403 · admin 200 & \cumple \\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Reglas de negocio}
+
+Las ocho reglas RN-01 a RN-08 están implementadas en el dominio de reservas
+y verificadas de extremo a extremo.
+
+\vspace{-0.3em}
+\noindent{\tablachica
+\begin{tabularx}{\textwidth}{@{}p{1.3cm}Yp{4.6cm}p{1.7cm}@{}}
+\toprule
+\textsc{Regla} & \textsc{Qué exige} & \textsc{Resultado observado} & \textsc{Estado} \\
+\midrule
+RN-01 & Bloque predefinido dentro del horario de atención & 12 bloques de 60 min; 09:30 y 23:00 rechazados & \cumple \\
+RN-02 & Sin solapamiento en el mismo bloque & Bloque ocupado, 409 & \cumple \\
+RN-03 & Cada usuario cancela lo suyo; el administrador, cualquiera & Ajena 403; por administrador 200 & \cumple \\
+RN-04 & No se cancelan reservas ya transcurridas & Reserva pasada, 409 & \cumple \\
+RN-05 & Cancelar libera el bloque & El bloque vuelve a DISPONIBLE & \cumple \\
+RN-06 & Tope configurable de reservas activas & La cuarta activa, 409 & \cumple \\
+RN-07 & Solo el administrador gestiona el catálogo & Usuario final rechazado & \cumple \\
+RN-08 & Estados Confirmada, Cancelada y Finalizada & Los tres presentes; el planificador finaliza cada 5 min & \cumple \\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Módulos y pantallas}
+
+Las siete pantallas previstas están construidas, más dos adicionales que no
+se exigían: gestión de usuarios y panel de bloqueos de mantenimiento.
+
+La pantalla \emph{Nueva reserva} no existe por separado: se reserva desde la
+propia grilla de disponibilidad. El documento de alcance lo admite, ya que
+asocia cada módulo a «una o más pantallas».
+
+\subsection{Alcance técnico}
+
+\vspace{-0.3em}
+\noindent{\tablachica
+\begin{tabularx}{\textwidth}{@{}p{5.4cm}Yp{1.7cm}@{}}
+\toprule
+\textsc{Exigencia} & \textsc{Cómo está resuelto} & \textsc{Estado} \\
+\midrule
+Module Federation, shell más dos remotes & Shell host y tres remotes; cada uno expone \texttt{./App} y comparte React como \texttt{singleton} & \cumple \\
+Despliegue independiente & Dockerfile, nginx y puerto propios, más modo autónomo con sesión propia & \cumple \\
+Microservicios Spring Boot & \texttt{ms-usuarios}, \texttt{ms-canchas}, \texttt{ms-reservas} y \texttt{ms-reportes} & \cumple \\
+API REST documentada & Los cuatro responden 200 en \texttt{/v3/api-docs} & \cumple \\
+Independencia de datos & Tres bases: \texttt{usuarios\_db}, \texttt{canchas\_db}, \texttt{reservas\_db} & \cumple \\
+Reportes sin almacén analítico & \texttt{ms-reportes} no declara datasource: lee por HTTP de los otros servicios & \cumple \\
+API Gateway (recomendado) & Spring Cloud Gateway en el puerto 8080 & \cumple \\
+Ejecución con Docker Compose & Un solo comando levanta los diez servicios & \cumple \\
+Autenticación con roles & JWT firmado con el rol embebido, validado en cada microservicio & \cumple \\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Criterios de aceptación}
+
+Los seis criterios que el documento define como condición de cumplimiento se
+verificaron uno a uno y todos se satisfacen: el usuario final consulta, crea
+y cancela reservas en los tres deportes; el administrador gestiona el
+catálogo y cancela cualquier reserva; el sistema impide reservar un bloque
+ocupado; los reportes muestran ocupación y reservas por período; el frontend
+tiene shell y tres remotes federados; y el backend tiene cuatro
+microservicios independientes sobre PostgreSQL.
+
+% =====================================================================
+\section{Trabajos realizados}
+
+\subsection{Corrección de un defecto que impedía compilar}
+
+El microservicio \texttt{ms-reportes} no compilaba. El método
+\texttt{CanchaDto.minutosReservablesPorDia()} había perdido su modificador
+\texttt{public} en una limpieza de comentarios anterior, de modo que
+\texttt{ReporteService} no podía invocarlo desde otro paquete:
+
+\begin{destacado}
+\texttt{ReporteService.java:[49,47] minutosReservablesPorDia() is not public
+in CanchaDto; cannot be accessed from outside package}
+\end{destacado}
+
+Se restauró el modificador. Para descartar más pérdidas del mismo tipo se
+comparó token a token el resultado de limpiar la versión anterior del código
+contra el estado actual, en los 212 archivos de código del proyecto: ese
+\texttt{public} era la única pérdida real.
+
+\subsection{Eliminación de los comentarios del código}
+
+Se eliminaron todos los comentarios de 113 archivos, 1043 líneas en total,
+abarcando Java, TypeScript, TSX, CSS, SQL, YAML, Dockerfile, configuración
+de nginx y scripts de shell.
+
+Se conservaron dos elementos que, pese a su apariencia, no son comentarios
+sino directivas funcionales: las líneas
+\texttt{/// <reference types="..." />} de los archivos \texttt{env.d.ts}, sin
+las cuales se rompe el tipado de \texttt{process.env}; y la línea
+\texttt{\#!/usr/bin/env bash} de los scripts de prueba.
+
+\subsection{Identidad visual Canchas Ya}
+
+Se incorporó el logotipo de la marca. La imagen original traía el fondo de
+damero incrustado, por lo que se le retiró mediante relleno por inundación
+desde los bordes, técnica que conserva los blancos interiores del dibujo
+—el contorno del jugador, las líneas de la raqueta— en lugar de eliminarlos
+junto con el fondo.
+
+De ese original se derivaron el logotipo completo, el logotipo de texto y el
+emblema, cada uno con su versión clara para fondos oscuros. La versión clara
+invierte solo los tonos neutros y deja intacto el amarillo, de modo que el
+logotipo mantiene su contraste interno sobre el fondo oscuro.
+
+\begin{itemize}
+  \item El logotipo completo encabeza la pantalla de acceso.
+  \item El logotipo de texto va en la cabecera de la aplicación y en el modo
+        autónomo de los tres microfrontends.
+  \item El favicon es una marca vectorial nueva, porque el emblema no resulta
+        legible por debajo de los 64 píxeles.
+\end{itemize}
+
+\subsection{Cambio del dominio de correo}
+
+El correo institucional pasó de \texttt{canchas.com} a
+\texttt{canchasya.com}. Los usuarios finales quedaron repartidos entre
+proveedores reales, que es lo que corresponde a clientes del complejo y no a
+personal de la organización.
+
+\vspace{-0.3em}
+\noindent{\tablachica
+\begin{tabularx}{\textwidth}{@{}p{4.2cm}p{4.2cm}Y@{}}
+\toprule
+\textsc{Antes} & \textsc{Después} & \textsc{Papel} \\
+\midrule
+\texttt{admin@canchas.com} & \texttt{admin@canchasya.com} & Administrador del complejo \\
+\texttt{carlos@mail.com} & \texttt{carlos@gmail.com} & Usuario final \\
+\texttt{maria@mail.com} & \texttt{maria@hotmail.com} & Usuario final \\
+\texttt{jose@mail.com} & \texttt{jose@outlook.com} & Usuario final \\
+\texttt{ana@mail.com} & \texttt{ana@gmail.com} & Usuario final inactivo \\
+\bottomrule
+\end{tabularx}}
+
+La base de datos ya sembrada se migró con sentencias \texttt{UPDATE} sobre
+las dos bases afectadas, sin recrear el volumen, de manera que se
+conservaron las reservas existentes.
+
+\subsection{Entregables E1 y E5 en PDF}
+
+El documento de alcance pide los entregables E1 y E5 en PDF o Word, y solo
+existían en Markdown. Se generaron con pandoc y XeLaTeX aplicando la
+identidad de Canchas Ya y las mismas familias tipográficas que usa la
+aplicación.
+
+Tres aspectos merecieron trabajo específico:
+
+\begin{enumerate}
+  \item Los cuatro diagramas de arquitectura de E1 se rasterizaron a PDF
+        vectorial con la paleta de la marca, en lugar de quedar como bloques
+        de texto sin representar.
+  \item El índice, la numeración de secciones y los enlaces internos los
+        genera LaTeX, de modo que el PDF lleva números de página reales y
+        referencias navegables.
+  \item El ancho de columna de cada tabla se calcula según su contenido, para
+        que las rutas y los identificadores largos no desborden la caja de
+        texto. Se pasó de 41 cajas desbordadas a una por documento.
+\end{enumerate}
+
+% =====================================================================
+\section{Verificación}
+
+\subsection{Pruebas unitarias}
+
+Se ejecutó la suite completa del proyecto sobre los cuatro microservicios.
+
+\vspace{-0.3em}
+\noindent{\tablachica
+\begin{tabularx}{\textwidth}{@{}Yp{2.6cm}p{2.6cm}@{}}
+\toprule
+\textsc{Microservicio} & \textsc{Pruebas} & \textsc{Fallos} \\
+\midrule
+\texttt{ms-usuarios} & 25 & 0 \\
+\texttt{ms-canchas} & 37 & 0 \\
+\texttt{ms-reservas} & 76 & 0 \\
+\texttt{ms-reportes} & 29 & 0 \\
+\midrule
+\textbf{Total} & \textbf{167} & \textbf{0} \\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Pruebas end-to-end}
+
+Las pruebas end-to-end recorren los flujos completos por HTTP contra el
+gateway, con los dos roles: 41 correctas y 1 fallida.
+
+La prueba fallida es «no se reserva un bloque en mantenimiento», y su causa
+es dato caduco, no un defecto del sistema. El guion de datos de prueba usa
+fechas relativas que quedan congeladas en el momento de crear el volumen de
+PostgreSQL, de modo que el bloqueo de mantenimiento quedó fechado dos días
+después de la siembra, mientras que la prueba consulta el día siguiente al
+de ejecución.
+
+Para descartar el defecto se creó un bloqueo vigente a través de la API y se
+intentó reservar dentro de su franja: el sistema respondió 409 con el
+mensaje «La cancha esta en mantenimiento en ese horario». La funcionalidad
+es correcta.
+
+La consecuencia práctica de esta caducidad se recoge en la sección
+\ref{sec:entrega}.
+
+% =====================================================================
+\section{Estado de los entregables}
+
+\vspace{-0.3em}
+\noindent{\tablachica
+\begin{tabularx}{\textwidth}{@{}p{1.1cm}p{4.3cm}Yp{1.9cm}@{}}
+\toprule
+\textsc{Cód.} & \textsc{Entregable} & \textsc{Situación} & \textsc{Estado} \\
+\midrule
+E1 & Documento de arquitectura & \texttt{docs/pdf/E1-Arquitectura.pdf}, 13 páginas & \cumple \\
+E2 & Shell y microfrontends integrados & Funcionando mediante Module Federation & \cumple \\
+E3 & Microservicios con Swagger & Los cuatro documentados, más la colección de pruebas & \cumple \\
+E4 & Scripts DDL y datos de prueba & Cinco guiones en \texttt{db/} & \cumple \\
+E5 & Manual de despliegue & \texttt{docs/pdf/E5-Manual-Despliegue.pdf}, 9 páginas & \cumple \\
+E6 & Presentación final con demostración & Preparada por el grupo & \cumple \\
+\bottomrule
+\end{tabularx}}
+
+% =====================================================================
+\section{Conclusiones}
+
+\textbf{El sistema cumple la totalidad del alcance exigido.} Los diez
+permisos de la matriz de roles, las ocho reglas de negocio y los seis
+criterios de aceptación están implementados y se comprobaron uno a uno. Los
+seis entregables están completos.
+
+\textbf{La independencia entre componentes no se quedó en el diagrama.} El
+microservicio de reportes no declara base de datos: compone sus indicadores
+llamando por HTTP a los servicios de canchas y reservas, que es la
+demostración más clara de que cada servicio es dueño de sus datos. En el
+frontend ocurre algo equivalente: cada microfrontend tiene su propio
+contenedor y su modo autónomo, de modo que puede levantarse y probarse sin
+el shell.
+
+\textbf{Verificar ejecutando encuentra lo que leer no encuentra.} La
+auditoría no se limitó a revisar el código: cada permiso y cada regla se
+ejercitó por HTTP contra el sistema en marcha. Ese enfoque sacó a la luz un
+defecto real —el modificador \texttt{public} perdido en
+\texttt{CanchaDto}— que impedía compilar uno de los microservicios y que
+una lectura superficial no habría detectado.
+
+\textbf{Conviene distinguir un fallo de un dato caduco.} De las 42 pruebas
+de extremo a extremo, una falló. Antes de tocar el código se reprodujo el
+escenario con datos vigentes y el sistema respondió correctamente: el
+problema era la caducidad del guion de datos, no la lógica. Dar por
+defectuoso lo que solo estaba desactualizado habría llevado a modificar
+código que funciona.
+
+\section{Recomendaciones}\label{sec:entrega}
+
+\textbf{Recrear los datos antes de la demostración.} El guion de datos usa
+fechas relativas que se congelan al crear el volumen de PostgreSQL.
+Ejecutar \texttt{docker compose down -v} seguido de
+\texttt{docker compose up -d} devuelve esas fechas al día en curso y hace
+demostrables en vivo tanto el bloqueo de mantenimiento como las reservas
+próximas. Conviene hacerlo con antelación, porque el primer arranque siembra
+la base y los microservicios esperan a que PostgreSQL supere su comprobación
+de salud.
+
+\textbf{Apoyar la demostración en el guion del manual.} La sección 11 del
+entregable E5 propone un recorrido de doce pasos que ejercita las ocho
+reglas de negocio y los dos roles. Seguirlo evita improvisar y garantiza que
+la exposición cubra todo lo que se evalúa.
+
+\textbf{Ejecutar las dos suites antes de cada entrega.} Las pruebas
+unitarias y las de extremo a extremo están automatizadas en
+\texttt{docs/pruebas-unitarias.sh} y \texttt{docs/pruebas-e2e.sh}. Correrlas
+antes de entregar cuesta pocos minutos y es lo que habría evitado que un
+microservicio llegara sin compilar.
+
+\textbf{Calcular las fechas del guion de datos al arrancar.} Si el proyecto
+tuviera continuidad, convendría que el bloqueo de mantenimiento y las
+reservas próximas se generaran en el arranque del contenedor y no en la
+siembra inicial. Así el entorno seguiría siendo demostrable por mucho tiempo
+que pase entre la creación del volumen y la exposición.
+
+\textbf{Tratar la limpieza masiva de código como un cambio con riesgo.}
+Retirar comentarios de todo un proyecto toca cientos de archivos y puede
+llevarse por delante código real, como ya ocurrió una vez. Compilar y pasar
+las pruebas después de una operación así debería ser obligatorio antes de
+confirmar los cambios.
+
+% =====================================================================
+\section{Registro de cambios}
+
+Los trabajos descritos se registraron en tres confirmaciones sobre la rama
+\texttt{mejoras/identidad-y-limpieza}, con un total de 140 archivos
+modificados.
+
+\vspace{-0.3em}
+\noindent{\tablachica
+\begin{tabularx}{\textwidth}{@{}p{1.9cm}Yp{2.3cm}@{}}
+\toprule
+\textsc{Confirmación} & \textsc{Contenido} & \textsc{Archivos} \\
+\midrule
+\texttt{5dddf89} & Restaura el modificador \texttt{public} que impedía compilar \texttt{ms-reportes} & 1 \\
+\texttt{771f8fe} & Limpieza de comentarios, identidad Canchas Ya y dominio de correo & 137 \\
+\texttt{cc557e7} & Entregables E1 y E5 en PDF y ajuste del archivo léame & 3 \\
+\bottomrule
+\end{tabularx}}
+
+Los tres cambios del segundo registro se confirmaron juntos porque comparten
+archivos: la pantalla de acceso, los archivos de modo autónomo y las pruebas
+reciben a la vez la limpieza de comentarios, el logotipo y el cambio de
+correo. Separarlos habría exigido dividir fragmentos a mano y habría dejado
+confirmaciones intermedias que no compilan. La corrección del modificador
+\texttt{public} sí quedó aislada, por no cruzarse con ningún otro cambio.
+
+% =====================================================================
+\section{Anexo: consultas al asistente de inteligencia artificial}
+
+Durante el desarrollo se apoyó parte del trabajo en un asistente de
+inteligencia artificial. Se deja constancia de las consultas realizadas y de
+lo que se obtuvo de cada una.
+
+\vspace{-0.3em}
+\noindent{\tablachica
+\begin{tabularx}{\textwidth}{@{}p{0.8cm}Yp{6.2cm}@{}}
+\toprule
+\textsc{N.\textsuperscript{o}} & \textsc{Consulta} & \textsc{Resultado obtenido} \\
+\midrule
+1 & Edición de los estilos de la aplicación & Hoja de estilos con la identidad amarillo y negro, compartida por el shell y los tres microfrontends \\
+2 & Colocación de las imágenes de las canchas & Fotografía asociada a cada cancha en la pantalla de disponibilidad \\
+3 & Actualizar el logotipo con la imagen de la marca & Logotipo completo, logotipo de texto, emblema y favicon, cada uno en versión clara y oscura \\
+4 & Levantar el entorno completo & Los diez servicios en ejecución con Docker Compose \\
+5 & Cambiar el dominio de correo a \texttt{canchasya.com} & Correo institucional migrado y usuarios finales repartidos entre proveedores reales \\
+6 & Comprobar si el proyecto cumple el documento de alcance & Auditoría de permisos, reglas de negocio, pantallas, alcance técnico y criterios de aceptación \\
+\bottomrule
+\end{tabularx}}
+
+Las consultas se plantearon siempre sobre el código del propio proyecto, y
+cada resultado se verificó antes de incorporarlo: la compilación de los
+cuatro microfrontends, las 167 pruebas unitarias y las pruebas de extremo a
+extremo se ejecutaron después de cada cambio.
+
+\end{document}

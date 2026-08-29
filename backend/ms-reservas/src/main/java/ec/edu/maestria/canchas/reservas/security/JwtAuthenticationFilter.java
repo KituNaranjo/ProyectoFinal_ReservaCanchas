@@ -12,7 +12,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-/** Coloca en el {@code SecurityContext} la identidad del token Bearer recibido. */
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 

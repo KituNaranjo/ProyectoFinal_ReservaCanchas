@@ -45,8 +45,6 @@ function leerAlmacen(): SesionGuardada | null {
     const crudo = window.localStorage.getItem(CLAVE_ALMACEN);
     if (!crudo) return null;
     const guardada = JSON.parse(crudo) as SesionGuardada;
-    // Un token vencido se descarta en el cliente para no mostrar la
-    // aplicacion y recibir un 401 en la primera peticion.
     if (!guardada.token || guardada.expiraEn <= Date.now()) return null;
     return guardada;
   } catch {

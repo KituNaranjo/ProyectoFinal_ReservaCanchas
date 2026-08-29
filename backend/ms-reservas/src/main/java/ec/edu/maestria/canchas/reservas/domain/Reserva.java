@@ -17,15 +17,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-/**
- * Reserva de un bloque horario sobre una cancha (RN-01).
- *
- * <p>{@code canchaId} y {@code usuarioId} son referencias logicas a otras bases
- * de datos: no hay FK fisica porque cada microservicio es dueno de su esquema.
- * El nombre de la cancha, el deporte y el email del usuario se copian al
- * reservar para que el historico siga siendo legible aunque el catalogo cambie
- * despues.</p>
- */
 @Entity
 @Table(name = "reserva")
 @Getter
@@ -84,12 +75,10 @@ public class Reserva {
         }
     }
 
-    /** Instante en que comienza el bloque reservado. */
     public LocalDateTime inicio() {
         return LocalDateTime.of(fecha, horaInicio);
     }
 
-    /** Instante en que termina el bloque reservado. */
     public LocalDateTime fin() {
         return LocalDateTime.of(fecha, horaFin);
     }
@@ -98,7 +87,6 @@ public class Reserva {
         return EstadoReserva.ID_CONFIRMADA == estado.getId();
     }
 
-    /** RN-03: solo el dueno de la reserva o un administrador pueden cancelarla. */
     public boolean puedeSerCanceladaPor(Long usuarioId, boolean esAdministrador) {
         return esAdministrador || this.usuarioId.equals(usuarioId);
     }

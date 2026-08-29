@@ -15,9 +15,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-/**
- * Usuario del sistema. La contrasena se persiste unicamente como hash BCrypt.
- */
 @Entity
 @Table(name = "usuario")
 @Getter

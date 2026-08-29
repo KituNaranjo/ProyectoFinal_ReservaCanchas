@@ -10,9 +10,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-/**
- * Catalogo de roles: ADMINISTRADOR y USUARIO_FINAL.
- */
 @Entity
 @Table(name = "rol")
 @Getter

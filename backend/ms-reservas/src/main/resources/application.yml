@@ -19,13 +19,10 @@ app:
   cors:
     origenes: ${CORS_ORIGENES:http://localhost:3000,http://localhost:3001,http://localhost:3002,http://localhost:3003}
   canchas:
-    # URL base del microservicio ms-canchas (integracion sincrona HTTP/REST)
     url: ${MS_CANCHAS_URL:http://localhost:8082}
     timeout-segundos: 5
   reservas:
-    # RN-06: limite configurable de reservas activas simultaneas por usuario
     max-activas-por-usuario: ${MAX_RESERVAS_ACTIVAS:3}
-    # Ventana maxima de anticipacion con la que se puede reservar
     dias-anticipacion-maxima: ${DIAS_ANTICIPACION:30}
 
 springdoc:

@@ -3,7 +3,6 @@ import type { PuntoSerie } from '../tipos';
 interface PropsBarras {
   datos: { etiqueta: string; valor: number; sufijo?: string }[];
   alterna?: boolean;
-  /** Valor que representa la barra completa; por defecto, el maximo de la serie. */
   maximo?: number;
 }
 

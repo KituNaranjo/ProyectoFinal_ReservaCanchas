@@ -6,7 +6,6 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 
-/** Grilla de disponibilidad de una cancha en una fecha (RN-01). */
 @Schema(description = "Disponibilidad de una cancha en una fecha concreta")
 public record DisponibilidadResponse(Long canchaId,
                                      String canchaNombre,

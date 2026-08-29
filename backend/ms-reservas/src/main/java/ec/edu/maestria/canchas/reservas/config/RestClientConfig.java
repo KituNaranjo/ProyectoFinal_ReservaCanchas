@@ -8,13 +8,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestClient;
 
-/**
- * Cliente HTTP hacia ms-canchas (comunicacion sincrona entre microservicios).
- *
- * <p>Propaga la cabecera {@code Authorization} de la peticion entrante para que
- * ms-canchas autorice la llamada con la identidad del usuario original, en
- * lugar de usar una credencial tecnica compartida.</p>
- */
 @Configuration
 public class RestClientConfig {
 

@@ -15,12 +15,12 @@ class CanchaDtoTest {
 
     @ParameterizedTest(name = "de {0} a {1} en bloques de {2} min oferta {3} min")
     @CsvSource({
-            "07:00, 22:00,  60, 900",   
-            "08:00, 21:00,  60, 780",   
-            "09:00, 22:00,  60, 780",   
-            "07:00, 22:00,  30, 900",   
-            "07:00, 22:00,  90, 900",   
-            "07:00, 22:00, 120, 840",   
+            "07:00, 22:00,  60, 900",
+            "08:00, 21:00,  60, 780",
+            "09:00, 22:00,  60, 780",
+            "07:00, 22:00,  30, 900",
+            "07:00, 22:00,  90, 900",
+            "07:00, 22:00, 120, 840",
     })
     void calculaLosMinutosOfertados(String apertura, String cierre, int duracion, long esperados) {
         assertThat(cancha(apertura, cierre, duracion, true).minutosReservablesPorDia())

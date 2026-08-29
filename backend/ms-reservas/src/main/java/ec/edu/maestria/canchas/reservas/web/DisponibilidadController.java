@@ -13,10 +13,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * Consulta de disponibilidad. Disponible para cualquier usuario autenticado,
- * tal como define la matriz de permisos del alcance funcional.
- */
 @RestController
 @RequestMapping("/api/disponibilidad")
 @Tag(name = "Disponibilidad", description = "Grilla de bloques horarios por cancha y fecha")

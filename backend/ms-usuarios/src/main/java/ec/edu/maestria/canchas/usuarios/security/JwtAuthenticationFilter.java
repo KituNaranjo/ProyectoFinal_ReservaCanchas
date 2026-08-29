@@ -12,11 +12,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-/**
- * Lee la cabecera {@code Authorization: Bearer <token>} y, si el token es
- * valido, coloca la identidad en el {@code SecurityContext} con la autoridad
- * {@code ROLE_<rol>} que consumen las anotaciones {@code @PreAuthorize}.
- */
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 

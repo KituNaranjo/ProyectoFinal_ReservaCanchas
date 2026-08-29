@@ -24,9 +24,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * Endpoints de registro, login y consulta de la sesion vigente.
- */
 @RestController
 @RequestMapping("/api/auth")
 @Tag(name = "Autenticacion", description = "Registro, inicio de sesion y sesion vigente")

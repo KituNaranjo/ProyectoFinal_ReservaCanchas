@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useSesion } from '../sesion';
 import { ErrorApi } from '../tipos';
+import logo from '../recursos/logo-completo-claro.png';
 
 type Modo = 'login' | 'registro';
 
@@ -68,10 +69,20 @@ export default function Login() {
     >
       <div style={{ width: '100%', maxWidth: 420 }} className="pila">
         <div style={{ color: '#fff', textAlign: 'center' }}>
-          <h1 style={{ fontSize: '2.6rem', lineHeight: 1.1, margin: 0, letterSpacing: '-0.02em' }}>
-            Reserva tu <span style={{ color: 'var(--amarillo)' }}>espacio</span>
+          <h1 style={{ margin: 0 }}>
+            <img
+              src={logo}
+              alt="Canchas Ya - Reserva tu cancha aqui"
+              style={{
+                display: 'block',
+                width: 'min(272px, 72%)',
+                height: 'auto',
+                margin: '0 auto',
+                filter: 'drop-shadow(0 18px 34px rgba(255, 204, 0, 0.16))',
+              }}
+            />
           </h1>
-          <p style={{ margin: '0.6rem auto 0', maxWidth: '30ch', color: 'rgba(255,255,255,0.65)' }}>
+          <p style={{ margin: '1.1rem auto 0', maxWidth: '30ch', color: 'rgba(255,255,255,0.65)' }}>
             Elige el horario que te queda bien y llega listo a jugar.
           </p>
           <div
@@ -146,7 +157,7 @@ export default function Login() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 autoComplete="email"
-                placeholder="usuario@mail.com"
+                placeholder="usuario@gmail.com"
               />
             </div>
 
@@ -206,14 +217,14 @@ export default function Login() {
               <button
                 type="button"
                 className="btn btn-sm"
-                onClick={() => accesoRapido('admin@canchas.com', 'Admin123!')}
+                onClick={() => accesoRapido('admin@canchasya.com', 'Admin123!')}
               >
                 Administrador
               </button>
               <button
                 type="button"
                 className="btn btn-sm"
-                onClick={() => accesoRapido('carlos@mail.com', 'User123!')}
+                onClick={() => accesoRapido('carlos@gmail.com', 'User123!')}
               >
                 Usuario final
               </button>

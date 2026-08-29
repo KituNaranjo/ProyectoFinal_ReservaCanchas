@@ -1,16 +1,9 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { autenticar, crearClienteApi } from './api';
+import marca from './recursos/logo-marca.png';
 import type { Sesion } from './tipos';
 import { mensajeDeError } from './utilidades';
 
-/**
- * Envoltura para ejecutar el microfrontend de forma INDEPENDIENTE.
- *
- * Es la prueba practica de que el modulo se desarrolla y se despliega por su
- * cuenta: levantado en su propio puerto pide credenciales, construye la misma
- * sesion que le daria el shell y monta exactamente el mismo componente.
- * Este archivo NO forma parte de lo que se expone via Module Federation.
- */
 export default function ModoAutonomo({
   titulo,
   children,
@@ -19,7 +12,7 @@ export default function ModoAutonomo({
   children: (sesion: Sesion) => ReactNode;
 }) {
   const [sesion, setSesion] = useState<Sesion | null>(null);
-  const [email, setEmail] = useState('carlos@mail.com');
+  const [email, setEmail] = useState('carlos@gmail.com');
   const [password, setPassword] = useState('User123!');
   const [error, setError] = useState<string | null>(null);
   const [entrando, setEntrando] = useState(false);
@@ -66,7 +59,8 @@ export default function ModoAutonomo({
   return (
     <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: '2rem 1rem' }}>
       <form className="tarjeta" style={{ width: '100%', maxWidth: 380 }} onSubmit={entrar}>
-        <div className="tarjeta-cabecera">
+        <div className="tarjeta-cabecera" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '0.9rem' }}>
+          <img src={marca} alt="Canchas Ya" style={{ height: 26, width: 'auto', display: 'block' }} />
           <div>
             <h2 className="tarjeta-titulo">{titulo}</h2>
             <p className="tarjeta-sub">Ejecucion independiente del shell</p>

@@ -8,12 +8,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
-/**
- * Reserva expuesta por la API.
- *
- * @param cancelable calculado por el servidor segun RN-03 y RN-04, para que el
- *                   frontend no tenga que reimplementar las reglas de negocio
- */
 @Schema(description = "Reserva registrada en el sistema")
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record ReservaResponse(Long id,

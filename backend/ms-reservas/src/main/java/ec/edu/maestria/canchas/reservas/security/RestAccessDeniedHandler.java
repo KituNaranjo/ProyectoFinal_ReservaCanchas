@@ -12,10 +12,6 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.stereotype.Component;
 
-/**
- * Devuelve 403 en formato JSON cuando la autorizacion falla en la cadena de
- * filtros, evitando el reenvio a {@code /error} que acabaria en un 401.
- */
 @Component
 public class RestAccessDeniedHandler implements AccessDeniedHandler {
 

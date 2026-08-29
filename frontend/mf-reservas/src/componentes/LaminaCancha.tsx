@@ -1,13 +1,5 @@
 import { fotoDeCancha } from './fotosCanchas';
 
-/**
- * Lamina de la tarjeta de cancha.
- *
- * <p>Muestra la fotografia real de la cancha cuando el complejo tiene una. Las
- * canchas que aun no tienen foto caen en el esquema dibujado a linea, que
- * traza el reglamento de cada deporte: asi la tarjeta informa en lugar de
- * quedar vacia, y ninguna imagen se descarga de un tercero.</p>
- */
 export default function LaminaCancha({ deporte, nombre }: { deporte: string; nombre: string }) {
   const foto = fotoDeCancha(nombre);
   if (foto) {
@@ -53,7 +45,6 @@ export default function LaminaCancha({ deporte, nombre }: { deporte: string; nom
     );
   }
 
-  // Padel: pista cerrada, con el cristal del fondo insinuado.
   return (
     <svg viewBox="0 0 160 100" width="126" height="79" role="img" aria-label="Cancha de padel">
       <g {...comun}>

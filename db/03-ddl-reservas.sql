@@ -1,14 +1,5 @@
--- =====================================================================
--- E4 · Script 03 — DDL de reservas_db  (microservicio: ms-reservas)
--- =====================================================================
 \connect reservas_db
 
--- ---------------------------------------------------------------------
--- estado_reserva: catálogo de estados (RN-08)
---   1 = CONFIRMADA   2 = CANCELADA   3 = FINALIZADA
---   Los ids son fijos y forman parte del contrato del esquema porque
---   el índice parcial ux_reserva_bloque_confirmado los referencia.
--- ---------------------------------------------------------------------
 CREATE TABLE estado_reserva (
     id          BIGINT       PRIMARY KEY,
     codigo      VARCHAR(20)  NOT NULL,
@@ -16,20 +7,6 @@ CREATE TABLE estado_reserva (
     CONSTRAINT uq_estado_reserva_codigo UNIQUE (codigo)
 );
 
--- ---------------------------------------------------------------------
--- reserva
---
---   cancha_id y usuario_id son *referencias lógicas* a canchas_db y
---   usuarios_db. No existe FK física entre bases de datos: cada
---   microservicio es dueño de su esquema y la integridad referencial
---   entre contextos se valida en ms-reservas vía API REST.
---
---   cancha_nombre / deporte_codigo / usuario_email se copian en el
---   momento de la reserva (data locality). Es una desnormalización
---   deliberada del patrón "Database per Service": evita llamadas
---   remotas al listar e informar, y congela el dato tal como estaba al
---   reservar, que es lo correcto para un registro histórico.
--- ---------------------------------------------------------------------
 CREATE TABLE reserva (
     id                BIGSERIAL    PRIMARY KEY,
     cancha_id         BIGINT       NOT NULL,
@@ -49,10 +26,6 @@ CREATE TABLE reserva (
     CONSTRAINT chk_reserva_rango CHECK (hora_fin > hora_inicio)
 );
 
--- RN-02 — Garantía a nivel de motor: no pueden coexistir dos reservas
--- CONFIRMADAS para la misma cancha, fecha y hora de inicio. El índice es
--- PARCIAL: al cancelar (estado 2) la fila sale del índice y el bloque
--- queda libre automáticamente, que es exactamente lo que pide la RN-05.
 CREATE UNIQUE INDEX ux_reserva_bloque_confirmado
     ON reserva (cancha_id, fecha, hora_inicio)
     WHERE estado_id = 1;

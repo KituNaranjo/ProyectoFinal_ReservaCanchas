@@ -18,11 +18,6 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
-/**
- * Seguridad stateless. La separacion fina de permisos (RN-03: cada usuario
- * cancela solo sus reservas) se resuelve en el servicio, porque depende del
- * dueno de cada reserva y no solo del rol.
- */
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {
@@ -32,8 +27,6 @@ public class SecurityConfig {
             "/swagger-ui/**",
             "/swagger-ui.html",
             "/actuator/health/**",
-            // /error se permite porque Spring reenvia aqui internamente; sin
-            // esta excepcion un 403 acabaria convertido en un 401 enganoso.
             "/error"
     };
 

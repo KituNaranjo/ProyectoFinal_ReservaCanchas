@@ -36,5 +36,6 @@ export default defineConfig({
   },
   html: {
     title: 'mf-administracion (modo autonomo)',
+    favicon: './src/recursos/favicon.svg',
   },
 });

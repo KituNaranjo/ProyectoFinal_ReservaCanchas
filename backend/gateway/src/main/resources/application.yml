@@ -14,12 +14,11 @@ spring:
             allowedHeaders: '*'
             allowCredentials: true
             maxAge: 3600
-            
+
       default-filters:
         - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_UNIQUE
 
       routes:
-        # ------------------------------ ms-usuarios ------------------------------
         - id: ms-usuarios-auth
           uri: ${MS_USUARIOS_URL:http://localhost:8081}
           predicates:
@@ -29,7 +28,6 @@ spring:
           predicates:
             - Path=/api/usuarios/**
 
-        # ------------------------------- ms-canchas ------------------------------
         - id: ms-canchas
           uri: ${MS_CANCHAS_URL:http://localhost:8082}
           predicates:
@@ -39,7 +37,6 @@ spring:
           predicates:
             - Path=/api/deportes/**
 
-        # ------------------------------ ms-reservas ------------------------------
         - id: ms-reservas
           uri: ${MS_RESERVAS_URL:http://localhost:8083}
           predicates:
@@ -49,7 +46,6 @@ spring:
           predicates:
             - Path=/api/disponibilidad/**
 
-        # ------------------------------ ms-reportes ------------------------------
         - id: ms-reportes
           uri: ${MS_REPORTES_URL:http://localhost:8084}
           predicates:

@@ -17,9 +17,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Registro y autenticacion de usuarios.
- */
 @Service
 public class AuthService {
 
@@ -40,10 +37,6 @@ public class AuthService {
         this.jwtService = jwtService;
     }
 
-    /**
-     * Registra un usuario final. El rol ADMINISTRADOR nunca se asigna por esta
-     * via: se otorga desde el seed o por un administrador ya existente.
-     */
     @Transactional
     public TokenResponse registrar(RegistroRequest solicitud) {
         String email = solicitud.email().trim().toLowerCase();
@@ -67,11 +60,6 @@ public class AuthService {
         return emitirToken(usuario);
     }
 
-    /**
-     * Autentica al usuario. Un usuario inactivo no puede iniciar sesion, y el
-     * mensaje de error no distingue entre email inexistente y contrasena
-     * incorrecta para no filtrar que cuentas existen.
-     */
     @Transactional(readOnly = true)
     public TokenResponse autenticar(LoginRequest solicitud) {
         Usuario usuario = usuarioRepository.findByEmailIgnoreCase(solicitud.email().trim())

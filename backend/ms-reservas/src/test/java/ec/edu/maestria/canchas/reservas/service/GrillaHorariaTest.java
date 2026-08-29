@@ -12,13 +12,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-/**
- * RN-01: la grilla de bloques reservables.
- *
- * <p>Es logica pura, sin Spring ni base de datos, y es la pieza de la que
- * dependen tanto la consulta de disponibilidad como la validacion de una
- * reserva nueva. Por eso se prueba de forma exhaustiva y aislada.</p>
- */
 @DisplayName("GrillaHoraria (RN-01)")
 class GrillaHorariaTest {
 
@@ -42,8 +35,6 @@ class GrillaHorariaTest {
             assertThat(bloques.get(14).inicio()).isEqualTo(LocalTime.of(21, 0));
             assertThat(bloques.get(14).fin()).isEqualTo(LocalTime.of(22, 0));
 
-            // El fin de cada bloque debe ser exactamente el inicio del siguiente:
-            // un hueco o un solape dejaria minutos imposibles de reservar.
             for (int i = 1; i < bloques.size(); i++) {
                 assertThat(bloques.get(i).inicio()).isEqualTo(bloques.get(i - 1).fin());
             }
@@ -66,8 +57,6 @@ class GrillaHorariaTest {
         @Test
         @DisplayName("nunca se ofrece un bloque que exceda la hora de cierre")
         void noDesbordaElCierre() {
-            // De 07:00 a 22:00 caben 7 bloques de 120 min (14 h) y sobran 60 min:
-            // ese resto no puede convertirse en un bloque incompleto.
             List<GrillaHoraria.Bloque> bloques = GrillaHoraria.bloquesDe(cancha("07:00", "22:00", 120));
 
             assertThat(bloques).hasSize(7);
@@ -85,9 +74,6 @@ class GrillaHorariaTest {
         @Test
         @DisplayName("un horario que cierra a las 23:00 no da la vuelta al reloj")
         void sinDesbordeDeMedianoche() {
-            // LocalTime.plusMinutes da la vuelta al reloj; si el calculo no se
-            // hiciera en minutos desde medianoche, el ultimo bloque terminaria
-            // en 00:00 y pareceria valido.
             List<GrillaHoraria.Bloque> bloques = GrillaHoraria.bloquesDe(cancha("22:00", "23:00", 60));
 
             assertThat(bloques).hasSize(1);
@@ -116,11 +102,11 @@ class GrillaHorariaTest {
 
         @ParameterizedTest(name = "{0} NO es un inicio de bloque valido")
         @ValueSource(strings = {
-                "07:30",   // desalineada con la grilla
-                "19:45",   // desalineada con la grilla
-                "06:00",   // anterior a la apertura
-                "22:00",   // el bloque terminaria despues del cierre
-                "23:00",   // posterior al cierre
+                "07:30",
+                "19:45",
+                "06:00",
+                "22:00",
+                "23:00",
         })
         void horasInvalidas(String hora) {
             assertThat(GrillaHoraria.esInicioDeBloque(padel, LocalTime.parse(hora))).isFalse();

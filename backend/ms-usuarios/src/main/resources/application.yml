@@ -10,7 +10,7 @@ spring:
     password: ${DB_PASSWORD:canchas}
   jpa:
     hibernate:
-      ddl-auto: validate   # El esquema lo crean los scripts DDL de E4, no Hibernate
+      ddl-auto: validate
     open-in-view: false
     properties:
       hibernate:
@@ -19,7 +19,6 @@ spring:
 
 app:
   jwt:
-    # En produccion este valor debe inyectarse por variable de entorno.
     secret: ${JWT_SECRET:clave-secreta-de-desarrollo-proyecto-canchas-2026-min-32-bytes}
     expiracion-minutos: ${JWT_EXPIRACION_MINUTOS:480}
     emisor: ms-usuarios

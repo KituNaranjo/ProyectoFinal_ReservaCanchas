@@ -30,12 +30,6 @@ import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/**
- * Coherencia del catalogo de canchas (RN-07).
- *
- * <p>El foco esta en las validaciones que impiden dejar una cancha en un
- * estado del que no se pueda reservar nunca.</p>
- */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("CanchaService (RN-07)")
 class CanchaServiceTest {
@@ -82,7 +76,6 @@ class CanchaServiceTest {
         lenient().when(deporteRepository.findByCodigoIgnoreCase("TENIS")).thenReturn(Optional.of(TENIS));
     }
 
-    // =====================================================================
     @Nested
     @DisplayName("crear")
     class Crear {
@@ -144,8 +137,6 @@ class CanchaServiceTest {
         @Test
         @DisplayName("rechaza un horario que no da ni para un bloque completo")
         void horarioMasCortoQueUnBloque() {
-            // De 07:00 a 08:00 hay 60 minutos: no cabe un bloque de 120 y la
-            // cancha quedaria publicada pero sin ningun horario reservable.
             assertThatThrownBy(() -> servicio.crear(solicitud("X", "PADEL", "07:00", "08:00", 120)))
                     .isInstanceOf(ReglaNegocioException.class)
                     .hasMessageContaining("no alcanza para un bloque");
@@ -181,7 +172,6 @@ class CanchaServiceTest {
         }
     }
 
-    // =====================================================================
     @Nested
     @DisplayName("actualizar e inactivar")
     class Modificar {
@@ -236,7 +226,6 @@ class CanchaServiceTest {
         }
     }
 
-    // =====================================================================
     @Nested
     @DisplayName("listado y filtros")
     class Listado {

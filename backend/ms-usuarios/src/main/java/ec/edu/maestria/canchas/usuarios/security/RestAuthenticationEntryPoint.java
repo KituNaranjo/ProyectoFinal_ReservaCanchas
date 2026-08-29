@@ -12,9 +12,6 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.stereotype.Component;
 
-/**
- * Devuelve 401 en formato JSON (en lugar del formulario de login por defecto).
- */
 @Component
 public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
 

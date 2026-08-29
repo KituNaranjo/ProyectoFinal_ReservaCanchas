@@ -1,11 +1,3 @@
-/**
- * Contrato con el shell (host).
- *
- * Copia identica del contrato publicado por el host. Se replica en cada
- * microfrontend a proposito: son tipos puros, sin codigo ejecutable, de modo
- * que ningun remote necesita compilar contra el shell para desplegarse.
- */
-
 export type CodigoRol = 'ADMINISTRADOR' | 'USUARIO_FINAL';
 
 export interface Usuario {
@@ -45,8 +37,6 @@ export interface Sesion {
   api: ClienteApi;
   cerrarSesion: () => void;
 }
-
-// ------------------------- modelos propios del dominio de reservas ---------
 
 export interface Cancha {
   id: number;

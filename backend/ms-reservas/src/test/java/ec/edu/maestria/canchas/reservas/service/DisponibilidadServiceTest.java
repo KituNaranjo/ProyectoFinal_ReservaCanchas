@@ -27,13 +27,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/**
- * Construccion de la grilla de disponibilidad.
- *
- * <p>Lo que se verifica aqui es sobre todo la PRIORIDAD entre estados: un
- * mismo bloque puede cumplir varias condiciones a la vez y el orden en que se
- * evaluan determina lo que ve el usuario.</p>
- */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("DisponibilidadService")
 class DisponibilidadServiceTest {
@@ -47,11 +40,11 @@ class DisponibilidadServiceTest {
     private DisponibilidadService servicio;
 
     private final UsuarioAutenticado carlos =
-            new UsuarioAutenticado(ID_CARLOS, "carlos@mail.com", "Carlos Vera", "USUARIO_FINAL");
+            new UsuarioAutenticado(ID_CARLOS, "carlos@gmail.com", "Carlos Vera", "USUARIO_FINAL");
     private final UsuarioAutenticado maria =
-            new UsuarioAutenticado(ID_MARIA, "maria@mail.com", "Maria Suarez", "USUARIO_FINAL");
+            new UsuarioAutenticado(ID_MARIA, "maria@hotmail.com", "Maria Suarez", "USUARIO_FINAL");
     private final UsuarioAutenticado administrador =
-            new UsuarioAutenticado(1L, "admin@canchas.com", "Administrador", "ADMINISTRADOR");
+            new UsuarioAutenticado(1L, "admin@canchasya.com", "Administrador", "ADMINISTRADOR");
 
     private static final CanchaDto PADEL_1 = new CanchaDto(
             1L, "Padel 1 - Cristal", "PADEL", "Padel",
@@ -119,7 +112,7 @@ class DisponibilidadServiceTest {
     void bloqueOcupado() {
         when(reservaRepository.findByCanchaIdAndFechaAndEstado_IdOrderByHoraInicioAsc(
                 eq(1L), any(), eq(EstadoReserva.ID_CONFIRMADA)))
-                .thenReturn(List.of(reserva(50L, ID_MARIA, "maria@mail.com", manana(), "19:00")));
+                .thenReturn(List.of(reserva(50L, ID_MARIA, "maria@hotmail.com", manana(), "19:00")));
 
         DisponibilidadResponse grilla = servicio.consultar(1L, manana(), carlos);
 
@@ -142,13 +135,13 @@ class DisponibilidadServiceTest {
     void detalleParaElDueno() {
         when(reservaRepository.findByCanchaIdAndFechaAndEstado_IdOrderByHoraInicioAsc(
                 eq(1L), any(), eq(EstadoReserva.ID_CONFIRMADA)))
-                .thenReturn(List.of(reserva(50L, ID_CARLOS, "carlos@mail.com", manana(), "19:00")));
+                .thenReturn(List.of(reserva(50L, ID_CARLOS, "carlos@gmail.com", manana(), "19:00")));
 
         BloqueHorarioResponse bloque = bloqueDe(servicio.consultar(1L, manana(), carlos), "19:00");
 
         assertThat(bloque.esMia()).isTrue();
         assertThat(bloque.reservaId()).isEqualTo(50L);
-        assertThat(bloque.detalle()).contains("carlos@mail.com");
+        assertThat(bloque.detalle()).contains("carlos@gmail.com");
     }
 
     @Test
@@ -156,14 +149,14 @@ class DisponibilidadServiceTest {
     void detalleOcultoParaTerceros() {
         when(reservaRepository.findByCanchaIdAndFechaAndEstado_IdOrderByHoraInicioAsc(
                 eq(1L), any(), eq(EstadoReserva.ID_CONFIRMADA)))
-                .thenReturn(List.of(reserva(50L, ID_MARIA, "maria@mail.com", manana(), "19:00")));
+                .thenReturn(List.of(reserva(50L, ID_MARIA, "maria@hotmail.com", manana(), "19:00")));
 
         BloqueHorarioResponse bloque = bloqueDe(servicio.consultar(1L, manana(), carlos), "19:00");
 
         assertThat(bloque.esMia()).isFalse();
         assertThat(bloque.reservaId()).isNull();
         assertThat(bloque.detalle()).isEqualTo("Reservado");
-        assertThat(bloque.detalle()).doesNotContain("maria@mail.com");
+        assertThat(bloque.detalle()).doesNotContain("maria@hotmail.com");
     }
 
     @Test
@@ -171,12 +164,12 @@ class DisponibilidadServiceTest {
     void detalleParaElAdministrador() {
         when(reservaRepository.findByCanchaIdAndFechaAndEstado_IdOrderByHoraInicioAsc(
                 eq(1L), any(), eq(EstadoReserva.ID_CONFIRMADA)))
-                .thenReturn(List.of(reserva(50L, ID_MARIA, "maria@mail.com", manana(), "19:00")));
+                .thenReturn(List.of(reserva(50L, ID_MARIA, "maria@hotmail.com", manana(), "19:00")));
 
         BloqueHorarioResponse bloque = bloqueDe(servicio.consultar(1L, manana(), administrador), "19:00");
 
         assertThat(bloque.reservaId()).isEqualTo(50L);
-        assertThat(bloque.detalle()).contains("maria@mail.com");
+        assertThat(bloque.detalle()).contains("maria@hotmail.com");
         assertThat(bloque.esMia()).isFalse();
     }
 
@@ -201,12 +194,9 @@ class DisponibilidadServiceTest {
     @Test
     @DisplayName("una reserva confirmada tiene prioridad sobre un mantenimiento posterior")
     void laReservaMandaSobreElMantenimiento() {
-        // Si se programa un mantenimiento sobre un bloque ya reservado, el
-        // usuario debe seguir viendo su reserva; el administrador decide si la
-        // cancela desde la pantalla de reservas.
         when(reservaRepository.findByCanchaIdAndFechaAndEstado_IdOrderByHoraInicioAsc(
                 eq(1L), any(), eq(EstadoReserva.ID_CONFIRMADA)))
-                .thenReturn(List.of(reserva(50L, ID_CARLOS, "carlos@mail.com", manana(), "15:00")));
+                .thenReturn(List.of(reserva(50L, ID_CARLOS, "carlos@gmail.com", manana(), "15:00")));
         when(canchasClient.obtenerBloqueos(eq(1L), any())).thenReturn(List.of(
                 new BloqueoDto(1L, 1L, manana(), LocalTime.of(14, 0), LocalTime.of(17, 0), "Mantenimiento")));
 
@@ -264,7 +254,7 @@ class DisponibilidadServiceTest {
     void mismaGrillaDistintoDetalle() {
         when(reservaRepository.findByCanchaIdAndFechaAndEstado_IdOrderByHoraInicioAsc(
                 eq(1L), any(), eq(EstadoReserva.ID_CONFIRMADA)))
-                .thenReturn(List.of(reserva(50L, ID_CARLOS, "carlos@mail.com", manana(), "19:00")));
+                .thenReturn(List.of(reserva(50L, ID_CARLOS, "carlos@gmail.com", manana(), "19:00")));
 
         DisponibilidadResponse vistaCarlos = servicio.consultar(1L, manana(), carlos);
         DisponibilidadResponse vistaMaria = servicio.consultar(1L, manana(), maria);

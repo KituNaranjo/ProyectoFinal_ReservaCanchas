@@ -1,19 +1,4 @@
 #!/usr/bin/env bash
-# =====================================================================
-# E3 · Pruebas unitarias del backend
-#
-# Ejecuta la suite JUnit de los cuatro microservicios.
-#
-# Uso:
-#   bash docs/pruebas-unitarias.sh              # todos los microservicios
-#   bash docs/pruebas-unitarias.sh ms-reservas  # solo uno
-#
-# Si hay Maven instalado lo usa directamente; si no, cae en un contenedor
-# Maven, de modo que basta con tener Docker (igual que para desplegar).
-#
-# A diferencia de docs/pruebas-e2e.sh, estas pruebas NO necesitan que el
-# entorno este levantado: no tocan la base de datos ni la red.
-# =====================================================================
 set -u
 
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
@@ -41,14 +26,10 @@ for modulo in $MODULOS; do
   echo "======================================================"
   echo "  $modulo"
   echo "======================================================"
-  # Se descartan los informes anteriores: si una clase de prueba se elimina,
-  # su XML quedaria en disco y el detector de fallos leeria datos obsoletos.
   rm -rf "$RAIZ/backend/$modulo/target/surefire-reports"
   if ejecutar "$modulo" 2>&1 | grep -E "Tests run:|BUILD|ERROR.*Test|FAILURE!"; then
     :
   fi
-  # grep se traga el codigo de salida de maven, asi que se vuelve a comprobar
-  # con la marca que deja surefire en el informe del modulo.
   if grep -rq "failures=\"[1-9]\|errors=\"[1-9]" "$RAIZ/backend/$modulo/target/surefire-reports" 2>/dev/null; then
     fallidos="$fallidos $modulo"
   fi

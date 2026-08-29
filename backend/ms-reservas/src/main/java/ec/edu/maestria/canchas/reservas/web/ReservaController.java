@@ -27,13 +27,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * Ciclo de vida de las reservas.
- *
- * <p>La restriccion de RN-03 (cada usuario cancela solo lo suyo) se aplica en
- * el servicio y no con {@code @PreAuthorize}, porque depende del dueno de la
- * reserva concreta y no unicamente del rol.</p>
- */
 @RestController
 @RequestMapping("/api/reservas")
 @Tag(name = "Reservas", description = "Creacion, consulta y cancelacion de reservas")

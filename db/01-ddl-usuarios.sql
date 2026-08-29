@@ -1,11 +1,5 @@
--- =====================================================================
--- E4 · Script 01 — DDL de usuarios_db  (microservicio: ms-usuarios)
--- =====================================================================
 \connect usuarios_db
 
--- ---------------------------------------------------------------------
--- rol: catálogo de roles del sistema (3NF, evita repetir literales)
--- ---------------------------------------------------------------------
 CREATE TABLE rol (
     id          BIGSERIAL    PRIMARY KEY,
     codigo      VARCHAR(30)  NOT NULL,
@@ -13,9 +7,6 @@ CREATE TABLE rol (
     CONSTRAINT uq_rol_codigo UNIQUE (codigo)
 );
 
--- ---------------------------------------------------------------------
--- usuario: credenciales y datos del usuario final / administrador
--- ---------------------------------------------------------------------
 CREATE TABLE usuario (
     id             BIGSERIAL    PRIMARY KEY,
     nombre         VARCHAR(120) NOT NULL,

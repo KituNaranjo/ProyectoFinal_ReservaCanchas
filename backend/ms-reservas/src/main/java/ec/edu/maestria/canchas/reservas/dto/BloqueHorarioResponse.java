@@ -5,13 +5,6 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.LocalTime;
 
-/**
- * Bloque horario de la grilla de disponibilidad.
- *
- * @param reservaId identificador de la reserva que ocupa el bloque, presente
- *                  solo cuando quien consulta es su dueno o un administrador
- * @param esMia     permite al frontend ofrecer directamente la cancelacion
- */
 @Schema(description = "Bloque horario de la grilla de disponibilidad")
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record BloqueHorarioResponse(@JsonFormat(pattern = "HH:mm") LocalTime horaInicio,

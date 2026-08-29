@@ -8,10 +8,6 @@ import java.time.LocalTime;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/**
- * Reglas que la entidad Reserva resuelve por si misma, sin depender del
- * servicio: son las que responden "de quien es" y "cuando ocurre".
- */
 @DisplayName("Reserva (RN-03, RN-08)")
 class ReservaTest {
 
@@ -32,7 +28,7 @@ class ReservaTest {
         reserva.setCanchaNombre("Padel 1");
         reserva.setDeporteCodigo("PADEL");
         reserva.setUsuarioId(DUENO);
-        reserva.setUsuarioEmail("carlos@mail.com");
+        reserva.setUsuarioEmail("carlos@gmail.com");
         reserva.setFecha(fecha);
         reserva.setHoraInicio(LocalTime.parse(horaInicio));
         reserva.setHoraFin(LocalTime.parse(horaInicio).plusHours(1));
